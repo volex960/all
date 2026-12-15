@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مفتاح — خدمات بسيريال</title>
+<link rel="stylesheet" href="app.css">
+<style>.note{margin:18px auto;max-width:1120px;padding:8px 18px;font-size:12.5px;color:#64748b;text-align:center}
+.site-footer{border-top:1px solid #e2e8f0;margin-top:40px;padding:18px 0;color:#64748b;font-size:13px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;padding:28px 18px}
+.step{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:18px}
+.step span{display:inline-flex;width:28px;height:28px;align-items:center;justify-content:center;border-radius:50%;background:#eff6ff;color:#1d4ed8;font-weight:800;margin-bottom:8px}
+.alert{padding:10px 14px;border-radius:10px;font-size:14px;margin-bottom:12px}
+.alert.bad{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca}
+.alert.ok{background:#ecfdf5;color:#0f766e;border:1px solid #a7f3d0}
+.form-card{max-width:520px;margin:0 auto}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:14px;color:#1e293b;margin-bottom:5px;font-weight:600}
+.field input{width:100%;padding:11px 13px;border:1px solid #e2e8f0;border-radius:12px;font:inherit;background:#fff}
+</style></head><body>
+<header class="site-header"><div class="wrap bar">
+  <a class="brand" href="#" id="homeLink"><span class="brand-mark">م</span><span class="brand-name">مفتاح</span></a>
+  <nav class="site-nav" id="nav">
+    <a href="#" data-go="services">الخدمات</a>
+    <a href="#" data-go="login" id="loginLink">دخول</a>
+    <a class="btn btn-sm" href="#" data-go="login">حساب جديد</a>
+  </nav>
+</div></header>
+
+<!-- home -->
+<main id="homeView">
+  <section class="hero"><div class="wrap hero-in">
+    <div class="hero-copy">
+      <span class="eyebrow">خدمات رقمية بسيريال واحد</span>
+      <h1>اشترك مرة، وافتح كل الخدمات بسيريالك</h1>
+      <p>سيريال واحد لحسابك بيفتح الخدمات على جهاز واحد، وكل تشغيل بيخصم كريديت من رصيدك.</p>
+      <div class="hero-actions"><a class="btn" href="#" data-go="services">شوف الخدمات</a><a class="btn btn-ghost" href="#" data-go="login">دخول</a></div>
+    </div>
+    <div class="hero-card">
+      <div class="mini-row"><span>خدمات متاحة</span><strong>4</strong></div>
+      <div class="mini-row"><span>السيريال بيفتح على</span><strong>جهاز واحد</strong></div>
+      <div class="mini-row"><span>لوحة التحكم</span><strong>موقع منفصل</strong></div>
+    </div>
+  </div></section>
+  <section class="section"><div class="wrap">
+    <div class="section-head"><h2>الخدمات</h2><a href="#" data-go="services">الكل</a></div>
+    <div class="grid" id="homeGrid"></div>
+  </div></section>
+  <section class="section alt"><div class="wrap steps">
+    <div class="step"><span>1</span><h3>سجّل بإيميلك</h3><p>حساب واحد لكل عميل.</p></div>
+    <div class="step"><span>2</span><h3>حط السيريال</h3><p>سيريال واحد لحسابك بيوصلك مع الشحن.</p></div>
+    <div class="step"><span>3</span><h3>كله يفتح</h3><p>الخدمات والرصيد يفتحوا على جهازك.</p></div>
+  </div></section>
+</main>
+
+<!-- services -->
+<main id="servicesView" style="display:none">
+  <section class="section"><div class="wrap">
+    <h1 class="page-title">الخدمات</h1>
+    <p class="muted" id="svcSub">سيريال واحد لحسابك بيفتح كل الخدمات على جهاز واحد، وكل تشغيل بيخصم كريديت.</p>
+    <div class="grid" id="svcGrid" style="margin-top:18px"></div>
+  </div></section>
+</main>
+
+<!-- login -->
+<main id="loginView" style="display:none">
+  <section class="section"><div class="wrap narrow"><div class="card form-card">
+    <h1>دخول</h1><p class="muted">ادخل بإيميلك وكلمة السر.</p>
+    <div class="alert bad" id="loginErr" style="display:none">راجع البيانات: الإيميل وكلمة السر مطلوبين.</div>
+    <div class="field"><label for="email">البريد الإلكتروني</label><input id="email" type="email" placeholder="you@example.com"></div>
+    <div class="field"><label for="password">كلمة المرور</label><input id="password" type="password" placeholder="••••••"></div>
+    <button class="btn btn-block" id="doLogin">دخول</button>
+    <p class="muted center" style="margin-top:12px">معندكش حساب؟ <a href="#" id="regLink">سجّل</a></p>
+  </div></div></section>
+</main>
+
+<p class="note">ديمو ثابت ببيانات تجريبية للعرض. النسخة الكاملة بتشتغل على السيرفر وبتخزّن البيانات.</p>
+<footer class="site-footer"><div class="wrap">ديمو من VIZORA · محتاج موقع أو بوت أو فيديو؟ <a href="mailto:volex131@gmail.com">كلّمنا</a></div></footer>
+<script>
+const SERVICES=[
+ {id:1,name:"مولد فواتير",code:"VZ-INV",desc:"فواتير جاهزة للطباعة ببنود وإجمالي تلقائي.",cost:2},
+ {id:2,name:"حاسبة زكاة",code:"VZ-ZKT",desc:"زكاة المال والذهب والزروع بحساب فوري.",cost:1},
+ {id:3,name:"اختصار روابط",code:"VZ-SHL",desc:"روابط قصيرة على دومينك مع عدّاد زيارات.",cost:1},
+ {id:4,name:"معرض صور",code:"VZ-GAL",desc:"رفع وعرض الصور في شبكة بدون لوحة تحكم.",cost:2}
+];
+let me=null;
+const $=id=>document.getElementById(id);
+function card(s){{
+  const open=!!me;
+  return '<article class="card service-card"><div class="service-top"><span class="chip">'+s.code+'</span>'+
+    (open?'<span class="badge ok">مفتوح بسيريالك</span>':'<span class="badge lock">مقفول بالسيريال</span>')+'</div>'+
+    '<h3>'+s.name+'</h3><p class="muted">'+s.desc+'</p>'+
+    '<div class="muted small">التشغيل: '+s.cost+' كريديت</div>'+
+    (open?'<a class="btn btn-block" href="#" data-open="'+s.id+'">افتح الخدمة</a>'
+         :'<a class="btn btn-ghost btn-block" href="#" data-go="login">'+(me?'فعّل سيريالك':'ادخل بحسابك')+'</a>')+
+    '</article>';
+}}
+function render(){{
+  $("homeGrid").innerHTML=SERVICES.slice(0,3).map(card).join("");
+  $("svcGrid").innerHTML=SERVICES.map(card).join("");
+  $("svcSub").textContent = me ? "أهلاً "+me+" — سيريالك مفعّل والخدمات مفتوحة، وكل تشغيل بيخصم كريديت." : "سيريال واحد لحسابك بيفتح كل الخدمات على جهاز واحد، وكل تشغيل بيخصم كريديت.";
+}}
+function show(v){{
+  ["homeView","servicesView","loginView"].forEach(id=>$(id).style.display=id===v?"":"none");
+  window.scrollTo(0,0);
+}}
+document.addEventListener("click",e=>{{
+  const go=e.target.closest("[data-go]"); if(go){{e.preventDefault();show(go.dataset.go==="services"?"servicesView":go.dataset.go==="login"?"loginView":"homeView");return}}
+  const op=e.target.closest("[data-open]"); if(op){{e.preventDefault();alert("في النسخة الكاملة الخدمة بتفتح على سيرفرك وبتخصم "+SERVICES.find(s=>s.id==op.dataset.open).cost+" كريديت.");return}}
+  const r=e.target.closest("#regLink"); if(r){{e.preventDefault();alert("التسجيل في النسخة الكاملة بيتم على السيرفر مع تحقق الإيميل.");return}}
+  if(e.target.closest("#homeLink")){{e.preventDefault();show("homeView")}}
+}});
+$("doLogin").addEventListener("click",()=>{{
+  const em=$("email").value.trim(), p=$("password").value;
+  if(!/^\S+@\S+\.\S+$/.test(em)||p.length<4){{$("loginErr").style.display="block";return}}
+  $("loginErr").style.display="none"; me=em; render(); show("servicesView");
+  $("loginLink").textContent="خروج"; $("loginLink").onclick=ev=>{{ev.preventDefault();me=null;render();show("homeView");$("loginLink").textContent="دخول"}};
+}});
+render();
+</script>
+</body></html>

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بداية — لوحة التحكم</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#10201a;--muted:#5d6d66;--line:#e4ebe8;--brand:#0f7a58;--bg:#f7f9f8;--warn:#b42318}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cairo",system-ui,Tahoma,Arial,sans-serif;line-height:1.7}
+a{color:var(--brand);text-decoration:none}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.nav{max-width:1060px;margin:0 auto;padding:12px 16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.brand{font-weight:800;font-size:17px}
+.nav a.link{font-size:14px;color:var(--ink);opacity:.85}
+.nav a.link.active{color:var(--brand);font-weight:700;opacity:1}
+.spacer{flex:1}
+.wrap{max-width:1060px;margin:0 auto;padding:22px 16px 48px}
+h1{font-size:21px;margin:0 0 4px}
+.sub{color:var(--muted);font-size:13.5px;margin-bottom:18px}
+.cards{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;min-width:150px}
+.card b{display:block;font-size:22px}
+.card span{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13.5px}
+th,td{padding:9px 11px;border-bottom:1px solid #eef2f0;text-align:right;vertical-align:top}
+th{background:#f1f6f4;font-size:12.5px;color:#4c545c;font-weight:600}
+tr:last-child td{border-bottom:0}
+.btn{display:inline-block;background:var(--brand);color:#fff;border:1px solid var(--brand);border-radius:9px;padding:7px 14px;font:inherit;font-size:13.5px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--ink);border-color:#dbe4e0}
+.btn.danger{background:#fff;color:var(--warn);border-color:#f0c8c4}
+input,select,textarea{font:inherit;font-size:14px;padding:8px 10px;border:1px solid #dbe4e0;border-radius:9px;background:#fff;width:100%}
+label{display:block;font-size:13px;color:#3c4a44;margin:10px 0 4px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.row>div{flex:1;min-width:220px}
+.flash{background:#eaf5f0;border:1px solid #bfe0d2;border-radius:10px;padding:9px 12px;margin-bottom:14px;font-size:13.5px}
+.err{background:#fdf0ee;border:1px solid #f4c9c2;color:#8a2018;border-radius:10px;padding:9px 12px;margin-bottom:14px;font-size:13.5px}
+.err ul{margin:4px 0 0;padding-inline-start:18px}
+.badge{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px}
+.b-open{background:#fdf6e3;color:#8a6d00}
+.b-done{background:#e9f7ef;color:#12693f}
+.b-late{background:#fdf0ee;color:#8a2018}
+.pager{display:flex;gap:8px;align-items:center;margin-top:14px;font-size:13px;color:var(--muted)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
+.muted{color:var(--muted);font-size:13px}
+.actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+footer{max-width:1060px;margin:0 auto;padding:0 16px 30px;color:#93a19b;font-size:12.5px}
+
+.note{margin:18px auto;max-width:1060px;padding:8px 12px;font-size:12.5px;color:#5d6d66;background:#eef5f2;border-radius:10px;text-align:center}
+.demo-hint{background:#eef5f2;border:1px solid #cfe3da;color:#0b5c3f;border-radius:10px;padding:8px 12px;font-size:13px;margin-bottom:12px}
+</style></head><body>
+<header><div class="nav">
+  <span class="brand">بداية</span>
+  <a class="link" href="#" id="navDash">لوحة التحكم</a>
+  <a class="link" href="#" id="navCust">العملاء</a>
+  <a class="link" href="#" id="navTasks">المهام</a>
+  <span class="spacer"></span>
+  <span class="muted" id="who"></span>
+  <button class="btn ghost" id="logout" style="display:none">خروج</button>
+</div></header>
+
+<div class="wrap">
+  <!-- login -->
+  <div id="loginView">
+    <div class="panel" style="max-width:420px;margin:20px auto">
+      <h1>تسجيل الدخول</h1>
+      <div class="sub">ادخل ببيانات حسابك.</div>
+      <div class="demo-hint">ديمو: أي إيميل وكلمة سر (٤ حروف أو أكتر) هيفتحوا لوحة التحكم.</div>
+      <div class="err" id="loginErr" style="display:none">راجع البيانات: الإيميل وكلمة السر مطلوبين.</div>
+      <label for="email">البريد الإلكتروني</label>
+      <input id="email" type="email" placeholder="you@example.com">
+      <label for="password">كلمة المرور</label>
+      <input id="password" type="password" placeholder="••••••">
+      <label style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" id="remember" style="width:auto"> تذكرني</label>
+      <div style="margin-top:16px"><button class="btn" id="doLogin">دخول</button></div>
+      <p class="muted" style="margin-top:14px">مفيش حساب؟ <a href="#" id="toRegister">اعمل حساب جديد</a></p>
+    </div>
+  </div>
+
+  <!-- dashboard -->
+  <div id="dashView" style="display:none">
+    <h1>أهلاً <span id="userName">—</span></h1>
+    <div class="sub">نظرة سريعة على العملاء والمهام.</div>
+    <div class="cards">
+      <div class="card"><b>12</b><span>عملاء</span></div>
+      <div class="card"><b>7</b><span>مهام مفتوحة</span></div>
+      <div class="card"><b>23</b><span>مهام مكتملة</span></div>
+      <div class="card"><b style="color:#b42318">2</b><span>متأخرة عن موعدها</span></div>
+    </div>
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+        <h1 style="font-size:17px">آخر المهام</h1>
+        <a class="btn" href="#" id="newTask">مهمة جديدة</a>
+      </div>
+      <table style="margin-top:12px"><thead><tr><th>المهمة</th><th>العميل</th><th>الحالة</th><th>الموعد</th></tr></thead><tbody id="taskRows"></tbody></table>
+    </div>
+  </div>
+
+  <!-- customers -->
+  <div id="custView" style="display:none">
+    <h1>العملاء</h1><div class="sub">كل عميل بحاجاته ومواعيده.</div>
+    <div class="panel"><table><thead><tr><th>الاسم</th><th>الإيميل</th><th>التليفون</th><th>مهام مفتوحة</th></tr></thead><tbody id="custRows"></tbody></table></div>
+  </div>
+
+  <!-- tasks -->
+  <div id="taskView" style="display:none">
+    <h1>المهام</h1><div class="sub">كل المهام وحالتها.</div>
+    <div class="panel"><table><thead><tr><th>المهمة</th><th>العميل</th><th>الحالة</th><th>الموعد</th></tr></thead><tbody id="allTaskRows"></tbody></table></div>
+  </div>
+
+  <p class="note">ديمو ثابت ببيانات تجريبية للعرض. النسخة الكاملة بتشتغل على السيرفر (Laravel) وبتخزّن البيانات.</p>
+</div>
+<p class="foot" style="max-width:1060px;margin:0 auto;padding:0 16px 30px;color:#93a19b;font-size:12.5px">ديمو من VIZORA · محتاج موقع أو بوت أو فيديو؟ <a href="mailto:volex131@gmail.com">كلّمنا</a></p>
+<script>
+const tasks=[
+ {t:"تصميم شعار المطعم",c:"مطعم النخيل",s:"open",d:"2026-12-18"},
+ {t:"صفحة هبوط للحملة",c:"شركة النور",s:"open",d:"2026-12-20"},
+ {t:"تحديث قائمة الأسعار",c:"كافيه سمارت",s:"late",d:"2026-12-10"},
+ {t:"نشر ٣ مقالات",c:"أكاديمية رِواق",s:"done",d:"2026-12-12"},
+ {t:"ربط الدومين",c:"عيادة الشفاء",s:"done",d:"2026-12-08"},
+ {t:"مراجعة الفاتورة",c:"شركة النور",s:"open",d:"2026-12-22"}
+];
+const customers=[
+ {n:"شركة النور",e:"nour@example.com",p:"01000000001",o:2},
+ {n:"مطعم النخيل",e:"nakheel@example.com",p:"01000000002",o:1},
+ {n:"كافيه سمارت",e:"smart@example.com",p:"01000000003",o:0},
+ {n:"أكاديمية رِواق",e:"rewaq@example.com",p:"01000000004",o:0},
+ {n:"عيادة الشفاء",e:"shefa@example.com",p:"01000000005",o:0}
+];
+const badge=s=>s==="late"?'<span class="badge b-late">متأخرة</span>':s==="done"?'<span class="badge b-done">مكتملة</span>':'<span class="badge b-open">مفتوحة</span>';
+function rows(list,el){{
+  const tb=document.getElementById(el);tb.innerHTML="";
+  list.forEach(t=>{{
+    const tr=document.createElement("tr");
+    tr.innerHTML="<td>"+t.t+"</td><td>"+t.c+"</td><td>"+badge(t.s)+"</td><td class='muted'>"+t.d+"</td>";
+    tb.appendChild(tr);
+  }});
+}}
+function custRows(){{
+  const tb=document.getElementById("custRows");tb.innerHTML="";
+  customers.forEach(c=>{{
+    const tr=document.createElement("tr");
+    tr.innerHTML="<td>"+c.n+"</td><td class='muted'>"+c.e+"</td><td class='muted'>"+c.p+"</td><td>"+c.o+"</td>";
+    tb.appendChild(tr);
+  }});
+}}
+const views=["loginView","dashView","custView","taskView"];
+function show(id){{views.forEach(v=>document.getElementById(v).style.display=v===id?"":"none");window.scrollTo(0,0)}}
+document.getElementById("doLogin").addEventListener("click",()=>{{
+  const e=document.getElementById("email").value.trim(), p=document.getElementById("password").value;
+  if(!/^\S+@\S+\.\S+$/.test(e)||p.length<4){{document.getElementById("loginErr").style.display="block";return}}
+  document.getElementById("loginErr").style.display="none";
+  document.getElementById("userName").textContent=e.split("@")[0];
+  document.getElementById("who").textContent=e;
+  document.getElementById("logout").style.display="inline-block";
+  show("dashView");
+}});
+document.getElementById("logout").addEventListener("click",()=>{{
+  document.getElementById("who").textContent="";document.getElementById("logout").style.display="none";
+  document.getElementById("email").value="";document.getElementById("password").value="";show("loginView");
+}});
+document.getElementById("navDash").onclick=e=>{{e.preventDefault();show("dashView")}};
+document.getElementById("navCust").onclick=e=>{{e.preventDefault();show("custView")}};
+document.getElementById("navTasks").onclick=e=>{{e.preventDefault();show("taskView")}};
+document.getElementById("toRegister").onclick=e=>e.preventDefault();
+document.getElementById("newTask").onclick=e=>{{e.preventDefault();alert("في النسخة الكاملة بيفتح فورم مهمة جديدة وبيتسجل في قاعدة البيانات.")}};
+rows(tasks.slice(0,5),"taskRows"); rows(tasks,"allTaskRows"); custRows();
+</script>
+</body></html>

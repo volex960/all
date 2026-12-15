@@ -20,7 +20,7 @@
   <nav class="site-nav" id="nav">
     <a href="#" data-go="services">الخدمات</a>
     <a href="#" data-go="login" id="loginLink">دخول</a>
-    <a class="btn btn-sm" href="#" data-go="login">حساب جديد</a>
+    <a class="btn btn-sm" href="#" data-go="login" id="regBtn">حساب جديد</a>
   </nav>
 </div></header>
 
@@ -111,7 +111,7 @@ $("doLogin").addEventListener("click",()=>{{
   const em=$("email").value.trim(), p=$("password").value;
   if(!/^\S+@\S+\.\S+$/.test(em)||p.length<4){{$("loginErr").style.display="block";return}}
   $("loginErr").style.display="none"; me=em; render(); show("servicesView");
-  $("loginLink").textContent="خروج"; $("loginLink").onclick=ev=>{{ev.preventDefault();me=null;render();show("homeView");$("loginLink").textContent="دخول"}};
+  $("loginLink").textContent="خروج"; $("regBtn").style.display="none"; $("loginLink").onclick=ev=>{{ev.preventDefault();me=null;render();show("homeView");$("loginLink").textContent="دخول"; $("regBtn").style.display=""}};
 }});
 render();
 </script>

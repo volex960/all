@@ -74,6 +74,9 @@ let invoices=[], seq=1;
 function addRow(){const w=$("rows"),r=w.firstElementChild.cloneNode(true);r.querySelectorAll("input").forEach(i=>{i.value=i.classList.contains("qty")?"1":""});w.appendChild(r);live()}
 function live(){let t=0;$("rows").querySelectorAll(".row").forEach(r=>{const q=parseFloat(r.querySelector(".qty").value)||0,p=parseFloat(r.querySelector(".price").value)||0;if(q>0&&p>0)t+=q*p});$("live").textContent=money(t)}
 $("rows").addEventListener("input",live);
+$("rows").addEventListener("change",live);
+$("rows").addEventListener("click",e=>{if(e.target.classList.contains("del"))setTimeout(live,0)});
+document.addEventListener("input",e=>{if(e.target.closest("#rows"))live()});
 function rowsData(){const out=[];$("rows").querySelectorAll(".row").forEach(r=>{const d=r.querySelector(".descr").value.trim(),q=parseFloat(r.querySelector(".qty").value)||0,p=parseFloat(r.querySelector(".price").value)||0;if(d&&q>0&&p>=0)out.push([d,q,p])});return out}
 $("save").addEventListener("click",()=>{
   const client=$("client").value.trim(), rows=rowsData(), msg=$("msg");
@@ -90,6 +93,7 @@ function showInvoice(inv){
   html+='</tbody></table><div style="margin-top:10px;font-weight:800">الإجمالي: '+money(inv.total)+' ج.م</div>';
   $("vbody").innerHTML=html; $("viewcard").style.display="block"; $("viewcard").scrollIntoView({behavior:"smooth"});
 }
+live();
 function renderList(){
   const tb=$("list"); tb.innerHTML="";
   if(!invoices.length){tb.innerHTML='<tr><td colspan="5">مفيش فواتير لسه.</td></tr>';return}

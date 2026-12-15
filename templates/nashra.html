@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نشرة — قالب بلوجر — VIZORA</title>
+<meta name="description" content="قالب بلوجر عربي للمقالات والأخبار، سريع على الموبايل، بملف XML واحد ودليل تركيب.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbfcfc;--card:#fff;--ink:#10201a;--ink2:#5d6d66;--ink3:#8a9a94;--accent:#0f7a58;--accent-d:#0a5a40;--line:#e4ebe8;--soft:#f1f6f4;--gold:#b8860b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cairo",system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.75}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header.site{background:#fff;border-bottom:1px solid var(--line);padding:16px 0;position:sticky;top:0;z-index:9}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand b{font-size:19px}
+.brand span{color:var(--ink2);font-size:13px}
+.hero{padding:34px 0 20px}
+.hero h1{font-size:29px;line-height:1.35;margin:0 0 10px}
+.hero p{color:var(--ink2);margin:0;max-width:660px}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.pill{background:var(--soft);border:1px solid var(--line);color:var(--ink2);border-radius:999px;padding:5px 12px;font-size:13px}
+h2.sec{font-size:21px;margin:34px 0 6px}
+p.sub{color:var(--ink2);margin:0 0 16px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.card h3{margin:0;font-size:17px}
+.card .tag{font-size:12px;color:var(--accent);background:var(--soft);border-radius:999px;padding:3px 10px;align-self:flex-start}
+.card p{margin:0;color:var(--ink2);font-size:14px}
+.card ul{margin:0;padding-inline-start:18px;color:var(--ink2);font-size:13.5px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.btn{display:inline-block;text-decoration:none;border-radius:11px;padding:9px 14px;font-size:14px;border:1px solid var(--line);color:var(--ink);background:#fff;cursor:pointer;font-family:inherit}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.main{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.main:hover{background:var(--accent-d);color:#fff}
+.price{font-weight:800;color:var(--ink);font-size:16px}
+.price small{font-weight:400;color:var(--ink3);font-size:12px}
+.note{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:13.5px;color:var(--ink2);margin-top:18px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:14px}
+.step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.step b{display:block;margin-bottom:4px}
+.step span{color:var(--ink2);font-size:13.5px}
+.pay{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:22px}
+.pay .num{font-size:22px;font-weight:800;letter-spacing:1px;color:var(--accent)}
+.soon{border-style:dashed}
+.soon .tag{color:var(--gold);background:#fdf6e3}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:20px 0 34px;color:var(--ink3);font-size:13px}
+a{color:var(--accent)}
+</style>
+<style>
+.product-hero{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:start;padding:28px 0 6px}
+@media(max-width:760px){.product-hero{grid-template-columns:1fr}}
+.shot{background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px}
+.shot img{width:100%;display:block;border-radius:10px;max-height:560px;object-fit:cover;object-position:top}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+@media(max-width:640px){.shots{grid-template-columns:1fr}}
+.spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:14px}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13.5px;color:var(--ink2)}
+.spec b{display:block;color:var(--ink);font-size:14px;margin-bottom:2px}
+.buybox{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;position:sticky;top:80px}
+.buybox .price{font-size:26px}
+.buybox ul{padding-inline-start:18px;color:var(--ink2);font-size:13.5px}
+code{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:12.5px;direction:ltr;display:inline-block}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap brand">
+  <div><b>VIZORA — قوالب وسكربتات جاهزة</b><div><span>عربي RTL · ديمو حقيقي · دليل تركيب مع كل ملف</span></div></div>
+  <a class="btn" href="index.html">كل المنتجات</a>
+</div></header>
+<main class="wrap">
+<section class="product-hero">
+  <div>
+    <div class="pills"><span class="pill">بلوجر</span><span class="pill">RTL</span><span class="pill">سريع على الموبايل</span><span class="pill">ملف XML واحد</span><span class="pill">بدون ملفات خارجية</span></div>
+    <h1 style="font-size:30px;margin:12px 0 8px">نشرة — قالب بلوجر للمقالات والأخبار</h1>
+    <p style="color:var(--ink2);margin:0 0 10px">قالب بلوجر نضيف مخصص للمدونات اللي بتنشر مقالات وأخبار بانتظام: عنوان واضح، ملخص، وقت قراءة، وتقسيم مرتب للوسوم. مبني من الصفر وعربي من اليمين لليسار، وبيفتح سريع على الموبايل.</p>
+    <div class="row">
+      <a class="btn main" href="order.html?p=blogger-nashra">اطلب — ٣٥٠ ج.م</a>
+      <a class="btn main" href="preview/nashra.html" target="_blank" rel="noopener">افتح الديمو</a>
+      <a class="btn" href="#install">طريقة التركيب</a>
+    </div>
+    <div class="spec">
+      <div><b>النوع</b>قالب بلوجر (ملف XML)</div>
+      <div><b>الاتجاه</b>عربي RTL بالكامل</div>
+      <div><b>الموبايل</b>متظبط من ٣٦٠ بكسل وطالع</div>
+      <div><b>التركيب</b>٥ دقايق بدون كود</div>
+    </div>
+  </div>
+  <div class="buybox">
+    <div class="price">٣٥٠ ج.م <small>ملف القالب + دليل</small></div>
+    <ul>
+      <li>ملف XML واحد تدخّله على بلوجر</li>
+      <li>دليل تركيب عربي</li>
+      <li>ديمو شغال تشوفه قبل ما تدفع</li>
+      <li>تعديل الألوان من مكان واحد</li>
+    </ul>
+    <div class="row"><a class="btn main" href="order.html?p=blogger-nashra">اطلب دلوقتي</a><a class="btn" href="preview/nashra.html" target="_blank" rel="noopener">الديمو</a></div>
+  </div>
+</section>
+
+<h2 class="sec">شكل القالب</h2>
+<p class="sub">سكرين شوت من الديمو — ديسكتوب وموبايل.</p>
+<div class="shots">
+  <div class="shot"><img src="preview/nashra-desktop.png" alt="قالب نشرة على الديسكتوب"></div>
+  <div class="shot"><img src="preview/nashra-mobile.png" alt="قالب نشرة على الموبايل"></div>
+</div>
+
+<h2 class="sec">إيه اللي جواه</h2>
+<div class="grid">
+  <article class="card"><span class="tag">تصميم</span><h3>واجهة مقالات مرتبة</h3><p>عنوان، ملخص، وقت قراءة، وصور مصغّرة بتحافظ على شكلها على أي مقاس.</p></article>
+  <article class="card"><span class="tag">موبايل</span><h3>موبايل قبل الديسكتوب</h3><p>عمود واحد على الموبايل، وتخطيط واسع على الشاشات الكبيرة.</p></article>
+  <article class="card"><span class="tag">سرعة</span><h3>بدون ملفات خارجية</h3><p>الاستايل جوه القالب، مش محتاج خطوط أو مكتبات تبطّأ الصفحة.</p></article>
+  <article class="card"><span class="tag">ألوان</span><h3>تغيير الألوان من مكان واحد</h3><p>كل الألوان متجمّعة في متغيّرات فوق الملف، تغيّرها في ثانية.</p></article>
+</div>
+
+<h2 class="sec" id="install">التركيب في ٤ خطوات</h2>
+<div class="steps">
+  <div class="step"><b>١) نزّل الملف</b><span>ملف <code>nashra-blogger-theme.xml</code>.</span></div>
+  <div class="step"><b>٢) افتح بلوجر</b><span>المظهر ← تعديل HTML (أو «استعادة» وارفع الملف).</span></div>
+  <div class="step"><b>٣) الزق الكود</b><span>امسح اللي موجود والصق محتوى الملف، وبعدها احفظ.</span></div>
+  <div class="step"><b>٤) راجع المدونة</b><span>افتح المدونة على الموبايل والديسكتوب واتأكد إن كل حاجة ظاهرة.</span></div>
+</div>
+<div class="note">نصيحة: اعمل نسخة من ثيمك القديم قبل التركيب. لو حصلت مشكلة في التركيب، ابعتلي صورة الخطأ وأنا أظبطها.</div>
+
+</main>
+<footer><div class="wrap">VIZORA — قوالب وسكربتات عربية · <a href="mailto:ahmedalghazali215@gmail.com">ahmedalghazali215@gmail.com</a> · <a href="index.html">رجوع للمتجر</a></div> · <a href="/all/">كل شغلنا</a></footer>
+</body>
+</html>

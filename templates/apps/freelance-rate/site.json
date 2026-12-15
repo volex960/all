@@ -1,0 +1,14 @@
+{
+  "name": "حاسبة سعر الساعة للفريلانسر",
+  "slug": "freelance-rate",
+  "version": "1.0.0",
+  "type": "static-web-app",
+  "language": "ar",
+  "dir": "rtl",
+  "description": "احسب سعر ساعتك من دخلك المستهدف ومصاريفك ونسبة وقتك القابل للفوترة، مع سعر المشروع.",
+  "entry": "index.html",
+  "features": ["سعر الساعة واليوم والأسبوع", "تفصيل الحساب", "سعر مشروع بهامش", "بدون مكتبات خارجية"],
+  "price_egp": 350,
+  "ads": { "slots": ["rate-top"], "empty_slots_hidden": true },
+  "contact": { "channel": "store" }
+}

@@ -1,0 +1,29 @@
+{
+  "name": "تقسيم الفاتورة",
+  "slug": "bill-split",
+  "version": "1.0.0",
+  "type": "static-web-app",
+  "languages": [
+    "ar",
+    "en"
+  ],
+  "dir": "rtl",
+  "description": "اقسم فاتورة المطعم أو أي حساب على عدد الأفراد، مع البقشيش والخصم، واعرف نصيب كل واحد بالظبط.",
+  "entry": "index.html",
+  "features": [
+    "عربي + إنجليزي",
+    "موبايل أولاً",
+    "بدون مكتبات خارجية",
+    "بدون سيرفر"
+  ],
+  "price_egp": 350,
+  "ads": {
+    "slots": [
+      "bill-split-top"
+    ],
+    "empty_slots_hidden": true
+  },
+  "contact": {
+    "channel": "store"
+  }
+}

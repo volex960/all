@@ -1,0 +1,29 @@
+{
+  "name": "حاسبة وقت النوم",
+  "slug": "sleep-calc",
+  "version": "1.0.0",
+  "type": "static-web-app",
+  "languages": [
+    "ar",
+    "en"
+  ],
+  "dir": "rtl",
+  "description": "احسب أحسن وقت تنام فيه لو عندك ميعاد استيقاظ ثابت، أو مواعيد استيقاظ لو هتنام دلوقتي، على دورات نوم ٩٠ دقيقة.",
+  "entry": "index.html",
+  "features": [
+    "عربي + إنجليزي",
+    "موبايل أولاً",
+    "بدون مكتبات خارجية",
+    "بدون سيرفر"
+  ],
+  "price_egp": 350,
+  "ads": {
+    "slots": [
+      "sleep-calc-top"
+    ],
+    "empty_slots_hidden": true
+  },
+  "contact": {
+    "channel": "store"
+  }
+}

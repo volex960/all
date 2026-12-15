@@ -1,0 +1,176 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>قالب وظائف — معاينة</title><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet"><style>:root{
+  --bg:#f4f6f2;--card:#ffffff;--ink:#10201a;--ink2:#5d6d66;--accent:#0f7a58;--accent-d:#0a4d38;
+  --line:#e2e7e2;--soft:#edf3ee;--radius:14px;--shadow:0 1px 2px rgba(16,32,26,.05),0 8px 24px rgba(16,32,26,.06);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cairo",system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.75;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+img{max-width:100%;height:auto}
+.wrap{max-width:1060px;margin:0 auto;padding:0 16px}
+/* header */
+.site-head{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.2) blur(8px);border-bottom:1px solid var(--line)}
+.site-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-top:14px;padding-bottom:10px}
+.brand-sec,.nav-sec,.search-sec{min-width:0}
+.brand{font-weight:800;font-size:1.3rem;color:var(--ink);letter-spacing:-.2px}
+.brand span{color:var(--accent)}
+.nav-sec{flex:1 1 100%;order:3;margin-top:2px}
+.search-sec{order:2;margin-inline-start:auto}
+.nav{width:100%}
+.nav ul{display:flex;gap:14px 16px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+@media(min-width:760px){
+  .nav-sec{flex:0 1 auto;order:2;margin:0 0 0 auto}
+  .search-sec{margin-inline-start:0}
+  .nav{width:auto}
+  .nav ul{gap:18px}
+}
+.nav li{flex:0 0 auto}
+.nav a{color:var(--ink2);font-size:.95rem;font-weight:600;white-space:nowrap}
+.nav a:hover{color:var(--accent)}
+.search{display:flex;gap:6px;align-items:center;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:4px 6px 4px 12px}
+.search input{border:0;background:transparent;outline:none;font:inherit;font-size:.9rem;width:130px;color:var(--ink)}
+.search button{border:0;background:var(--accent);color:#fff;font:inherit;font-size:.85rem;font-weight:700;border-radius:999px;padding:7px 14px;cursor:pointer}
+/* layout */
+.layout{display:block;padding-top:22px;padding-bottom:40px}
+.main{min-width:0}
+.side{margin-top:22px}
+@media(min-width:900px){
+  .layout{display:grid;grid-template-columns:1fr 300px;gap:26px;align-items:start}
+  .side{margin-top:0;position:sticky;top:80px}
+}
+/* hero */
+.hero{background:linear-gradient(135deg,var(--accent) 0%,var(--accent-d) 100%);color:#fff;border-radius:18px;padding:26px 22px;margin-bottom:20px;box-shadow:var(--shadow)}
+.hero h1{margin:0 0 6px;font-size:1.5rem;line-height:1.4;font-weight:800}
+.hero p{margin:0;opacity:.9;font-size:.95rem}
+.hero .pill{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:4px 12px;font-size:.8rem;font-weight:700;margin-bottom:12px}
+/* cards */
+.jobs{display:grid;gap:14px}
+@media(min-width:760px){.jobs{grid-template-columns:1fr 1fr}}
+.job{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);transition:transform .15s ease,box-shadow .15s ease}
+.job:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(16,32,26,.06),0 12px 28px rgba(16,32,26,.09)}
+.job-title{margin:0 0 10px;font-size:1.12rem;line-height:1.5;font-weight:800}
+.job-title a{color:var(--ink)}
+.job-title a:hover{color:var(--accent)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.chip{background:var(--soft);color:var(--accent);border-radius:999px;padding:3px 11px;font-size:.78rem;font-weight:700}
+.job-ex{margin:0 0 14px;color:var(--ink2);font-size:.94rem}
+.job-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:12px;font-size:.85rem}
+.date{color:var(--ink2)}
+.more{font-weight:800;font-size:.88rem;color:var(--accent);white-space:nowrap}
+/* sidebar */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:16px;box-shadow:var(--shadow)}
+.card-h{margin:0 0 12px;font-size:1rem;font-weight:800;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.tags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.tags a{display:inline-flex;gap:6px;align-items:center;background:var(--soft);color:var(--ink);border-radius:999px;padding:5px 12px;font-size:.85rem;font-weight:600}
+.tags a span{color:var(--ink2);font-size:.78rem}
+.tags a:hover{background:var(--accent);color:#fff}
+.tags a:hover span{color:rgba(255,255,255,.8)}
+/* post page */
+.post{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+.post-title{margin:0 0 12px;font-size:1.6rem;line-height:1.45;font-weight:800}
+.post-body{font-size:1.02rem}
+.post-body h2,.post-body h3{margin:22px 0 8px;line-height:1.5}
+.post-body p{margin:0 0 14px}
+.post-body img{border-radius:10px;margin:8px 0}
+.post-body blockquote{margin:16px 0;padding:10px 16px;border-inline-start:3px solid var(--accent);background:var(--soft);border-radius:8px;color:var(--ink2)}
+.post-body a{text-decoration:underline}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:18px;font-weight:800;font-size:.9rem}
+/* footer */
+.site-foot{background:#0b1a14;color:#d9e6df;padding:22px 0;margin-top:10px;font-size:.9rem}
+.site-foot .wrap{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.site-foot a{color:#fff;font-weight:700;text-decoration:underline}
+.site-foot .fine{opacity:.65;font-size:.82rem}
+@media(max-width:600px){
+  .hero h1{font-size:1.25rem}
+  .post-title{font-size:1.3rem}
+  .search input{width:96px}
+  .nav ul{gap:12px}
+}
+</style></head><body><header class="site-head">
+  <div class="wrap site-top">
+    <div class="section brand-sec"><a class="brand" href="#">وظائف<span>.</span></a></div>
+    <div class="section nav-sec"><nav class="nav"><ul>
+      <li><a href="#">الرئيسية</a></li>
+      <li><a href="#">وظائف حكومية</a></li>
+      <li><a href="#">عن بُعد</a></li>
+      <li><a href="#">تدريب</a></li>
+      <li><a href="#">اتصل بنا</a></li>
+    </ul></nav></div>
+    <div class="section search-sec"><form class="search" onsubmit="return false" role="search">
+      <input aria-label="ابحث في المدونة" placeholder="ابحث عن وظيفة…" type="search"/>
+      <button type="submit">بحث</button>
+    </form></div>
+  </div>
+</header>
+<div class="wrap layout">
+  <main class="main">
+    <div class="hero">
+      <span class="pill">وظائف جديدة كل يوم</span>
+      <h1>أحدث الوظائف في مصر</h1>
+      <p>وظائف حقيقية بأسماء الشركات والرواتب، محدَّثة يوميًا. اختار الوظيفة وابعت السيرة على طول.</p>
+    </div>
+    <div class="jobs">
+      <article class="job">
+        <h2 class="job-title"><a href="#">محاسب عام — شركة الإسكندرية للتجارة</a></h2>
+        <div class="chips"><a class="chip" href="#">محاسبة</a><a class="chip" href="#">دوام كامل</a><a class="chip" href="#">القاهرة</a></div>
+        <p class="job-ex">مطلوب محاسب خبرة سنتين على الأقل في الحسابات العامة والإقرارات الضريبية. العمل من مقر الشركة في مدينة نصر، من الأحد للخميس.</p>
+        <div class="job-foot"><span class="date">12 ديسمبر</span><a class="more" href="#">التفاصيل ←</a></div>
+      </article>
+      <article class="job">
+        <h2 class="job-title"><a href="#">مطوّر واجهات — عن بُعد</a></h2>
+        <div class="chips"><a class="chip" href="#">برمجة</a><a class="chip" href="#">عن بُعد</a></div>
+        <p class="job-ex">شركة برمجيات بتدور على مطوّر واجهات يتقن HTML وCSS وJavaScript. الشغل كله أونلاين مع اجتماع أسبوعي، والراتب بالدولار.</p>
+        <div class="job-foot"><span class="date">11 ديسمبر</span><a class="more" href="#">التفاصيل ←</a></div>
+      </article>
+      <article class="job">
+        <h2 class="job-title"><a href="#">مسؤول خدمة عملاء — كول سنتر</a></h2>
+        <div class="chips"><a class="chip" href="#">خدمة عملاء</a><a class="chip" href="#">دوام جزئي</a></div>
+        <p class="job-ex">مطلوب مسؤول خدمة عملاء بshift مسائي، خبرة سابقة في الكول سنتر أو تعامل مباشر مع الجمهور، ولغة إنجليزية جيدة.</p>
+        <div class="job-foot"><span class="date">10 ديسمبر</span><a class="more" href="#">التفاصيل ←</a></div>
+      </article>
+      <article class="job">
+        <h2 class="job-title"><a href="#">مصمم جرافيك — وكالة دعاية</a></h2>
+        <div class="chips"><a class="chip" href="#">تصميم</a><a class="chip" href="#">دوام كامل</a><a class="chip" href="#">الجيزة</a></div>
+        <p class="job-ex">وكالة إعلانات بتطلب مصمم جرافيك شغّال على Photoshop وIllustrator، يفضل يكون له بورتفوليو على Behance.</p>
+        <div class="job-foot"><span class="date">9 ديسمبر</span><a class="more" href="#">التفاصيل ←</a></div>
+      </article>
+      <article class="job">
+        <h2 class="job-title"><a href="#">تدريب صيفي — تسويق رقمي</a></h2>
+        <div class="chips"><a class="chip" href="#">تسويق</a><a class="chip" href="#">تدريب</a></div>
+        <p class="job-ex">برنامج تدريبي 3 شهور في التسويق الرقمي وإدارة السوشيال ميديا، مناسب للطلبة والخريجين الجدد، فيه مكافأة شهرية.</p>
+        <div class="job-foot"><span class="date">8 ديسمبر</span><a class="more" href="#">التفاصيل ←</a></div>
+      </article>
+      <article class="job">
+        <h2 class="job-title"><a href="#">فني صيانة أجهزة طبية</a></h2>
+        <div class="chips"><a class="chip" href="#">هندسة</a><a class="chip" href="#">دوام كامل</a><a class="chip" href="#">طنطا</a></div>
+        <p class="job-ex">مطلوب فني صيانة لأجهزة طبية بخبرة في الكهرباء والإلكترونيات، مع رخصة قيادة سارية للزيارات الميدانية.</p>
+        <div class="job-foot"><span class="date">7 ديسمبر</span><a class="more" href="#">التفاصيل ←</a></div>
+      </article>
+    </div>
+    <div class="pager"><a class="more" href="#">أقدم ←</a></div>
+  </main>
+  <aside class="side">
+    <div class="card">
+      <h3 class="card-h">الأقسام</h3>
+      <ul class="tags">
+        <li><a href="#">محاسبة <span>12</span></a></li>
+        <li><a href="#">برمجة <span>28</span></a></li>
+        <li><a href="#">تصميم <span>9</span></a></li>
+        <li><a href="#">تسويق <span>14</span></a></li>
+        <li><a href="#">خدمة عملاء <span>21</span></a></li>
+        <li><a href="#">تدريب <span>7</span></a></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 class="card-h">عن المدونة</h3>
+      <div class="job-ex">مدونة وظائف عربية بسيطة وسريعة. عدّل النص ده من التخطيط.</div>
+    </div>
+  </aside>
+</div>
+<footer class="site-foot">
+  <div class="wrap">
+    <div>محتاج موقع أو بوت أو فيديو لمشروعك؟ <a href="mailto:volex131@gmail.com">كلّم VIZORA</a></div>
+    <div class="fine">قالب «وظائف» — مجاني من VIZORA</div>
+  </div>
+</footer>
+</body></html>

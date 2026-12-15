@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة القرض والتقسيط — جدول سداد كامل</title>
+<meta name="description" content="حاسبة قرض عربية: القسط الشهري، إجمالي الفائدة، وجدول سداد شهر بشهر جاهز للطباعة.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#10201a;--ink2:#5d6d66;--line:#e4ebe6;--accent:#0f7a58;--soft:#f5f8f7;--warn:#b42318}
+*{box-sizing:border-box}
+body{margin:0;background:#fbfcfc;color:var(--ink);font-family:"Cairo",system-ui,Tahoma,Arial,sans-serif;line-height:1.75}
+.wrap{max-width:820px;margin:0 auto;padding:22px 16px 60px}
+h1{font-size:24px;margin:0 0 4px}
+.sub{color:var(--ink2);font-size:14px;margin:0 0 18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:620px){.grid{grid-template-columns:1fr}}
+label{display:block;font-size:13px;color:#3c4a44;margin:0 0 4px}
+input,select{width:100%;font:inherit;font-size:15px;padding:9px 11px;border:1px solid #dbe4e0;border-radius:10px;background:#fff}
+.hint{font-size:12px;color:#8a9a94;margin-top:3px}
+.btn{display:inline-block;background:var(--accent);color:#fff;border:1px solid var(--accent);border-radius:10px;padding:10px 18px;font:inherit;font-size:15px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--ink);border-color:#dbe4e0}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.out{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+@media(max-width:620px){.out{grid-template-columns:1fr}}
+.out div{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.out b{display:block;font-size:22px;line-height:1.3}
+.out span{font-size:12.5px;color:var(--ink2)}
+table{width:100%;border-collapse:collapse;margin-top:16px;font-size:13px}
+th,td{padding:7px 8px;border-bottom:1px solid #eef2f0;text-align:right}
+th{background:var(--soft);color:#4c545c;font-weight:600;font-size:12.5px;position:sticky;top:0}
+tbody tr:nth-child(even){background:#fcfdfd}
+.err{background:#fdf0ee;border:1px solid #f4c9c2;color:#8a2018;border-radius:10px;padding:9px 12px;margin-top:12px;font-size:13.5px;display:none}
+.ad-slot{margin:18px 0;min-height:0}
+.note{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13px;color:var(--ink2);margin-top:18px}
+footer{color:#93a19b;font-size:12.5px;margin-top:26px;text-align:center}
+@media print{.actions,.ad-slot,footer,.note{display:none}body{background:#fff}.card{border:0;padding:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>حاسبة القرض والتقسيط</h1>
+  <p class="sub">اكتب المبلغ والفايدة والمدة، واعرف القسط الشهري وإجمالي الفايدة، وشوف جدول سداد شهر بشهر جاهز للطباعة.</p>
+
+  <div class="card">
+    <div class="grid">
+      <div>
+        <label for="amount">مبلغ التمويل (ج.م)</label>
+        <input id="amount" type="number" min="0" step="1000" value="200000" inputmode="numeric">
+      </div>
+      <div>
+        <label for="rate">الفايدة السنوية (٪)</label>
+        <input id="rate" type="number" min="0" step="0.25" value="21" inputmode="decimal">
+        <div class="hint">مثال: ٢١ يعني ٢١٪ في السنة.</div>
+      </div>
+      <div>
+        <label for="years">المدة</label>
+        <div style="display:flex;gap:8px">
+          <input id="years" type="number" min="0" step="1" value="5" inputmode="numeric">
+          <select id="unit" style="max-width:130px">
+            <option value="years" selected>سنوات</option>
+            <option value="months">شهور</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <label for="down">مقدم (اختياري)</label>
+        <input id="down" type="number" min="0" step="1000" value="0" inputmode="numeric">
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn" id="calc">احسب</button>
+      <button class="btn ghost" id="print">طباعة الجدول</button>
+    </div>
+    <div class="err" id="err"></div>
+  </div>
+
+  <div class="ad-slot" data-ad="loan-top" hidden></div>
+
+  <div class="out" id="out" hidden>
+    <div><b id="m-inst">—</b><span>القسط الشهري</span></div>
+    <div><b id="m-total">—</b><span>إجمالي المدفوع</span></div>
+    <div><b id="m-int">—</b><span>إجمالي الفايدة</span></div>
+  </div>
+
+  <div id="table-wrap" hidden>
+    <table>
+      <thead><tr><th>الشهر</th><th>القسط</th><th>منه فايدة</th><th>منه أصل</th><th>المتبقي</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+
+  <div class="note">الحساب بطريقة القسط الثابت (الأنويتي): الفايدة بتتحسب على المتبقي من الأصل كل شهر، فالفايدة بتقل مع الوقت والأصل بيزيد. النتيجة تقريبية وممكن تختلف عن البنك بحسب المصاريف الإدارية والتأمين.</div>
+  <footer>حاسبة القرض والتقسيط · VIZORA</footer>
+</div>
+<script>
+(function(){
+  var fmt = new Intl.NumberFormat('ar-EG',{maximumFractionDigits:0});
+  var fmt2 = new Intl.NumberFormat('ar-EG',{minimumFractionDigits:2,maximumFractionDigits:2});
+  function n(id){var v=parseFloat(document.getElementById(id).value);return isFinite(v)?v:0;}
+  function money(x){return fmt.format(Math.round(x))+' ج.م';}
+  function showErr(msg){var e=document.getElementById('err');if(msg){e.textContent=msg;e.style.display='block';}else{e.style.display='none';}}
+  function calc(){
+    var amount=n('amount'), down=n('down'), rate=n('rate');
+    var term=n('years'), unit=document.getElementById('unit').value;
+    var months = unit==='years' ? Math.round(term*12) : Math.round(term);
+    var principal = amount - down;
+    if(amount<=0){showErr('اكتب مبلغ التمويل الأول.');return hide();}
+    if(down<0||down>=amount){showErr('المقدم لازم يكون أقل من المبلغ وأكبر من صفر.');return hide();}
+    if(months<=0||months>600){showErr('المدة لازم تكون بين شهر و٦٠٠ شهر (٥٠ سنة).');return hide();}
+    if(rate<0){showErr('نسبة الفايدة مش ممكن تكون بالسالب.');return hide();}
+    showErr('');
+    var r = rate/100/12;
+    var inst = r===0 ? principal/months : principal*r/(1-Math.pow(1+r,-months));
+    var total = inst*months;
+    var interest = total-principal;
+    document.getElementById('m-inst').textContent = money(inst);
+    document.getElementById('m-total').textContent = money(total);
+    document.getElementById('m-int').textContent = money(interest);
+    document.getElementById('out').hidden = false;
+    var bal = principal, rows='';
+    for(var i=1;i<=months;i++){
+      var intPart = bal*r;
+      var prinPart = inst-intPart;
+      if(i===months){prinPart=bal;inst=bal+intPart;intPart=intPart;}
+      bal = bal-prinPart;
+      if(bal<0.01) bal=0;
+      rows += '<tr><td>'+fmt.format(i)+'</td><td>'+fmt2.format(inst)+'</td><td>'+fmt2.format(intPart)+'</td><td>'+fmt2.format(prinPart)+'</td><td>'+fmt2.format(bal)+'</td></tr>';
+    }
+    document.getElementById('rows').innerHTML = rows;
+    document.getElementById('table-wrap').hidden = false;
+  }
+  function hide(){document.getElementById('out').hidden=true;document.getElementById('table-wrap').hidden=true;}
+  document.getElementById('calc').addEventListener('click',calc);
+  document.getElementById('print').addEventListener('click',function(){window.print();});
+  calc();
+})();
+</script>
+</body>
+</html>

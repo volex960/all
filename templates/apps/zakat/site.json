@@ -1,0 +1,29 @@
+{
+  "name": "حاسبة الزكاة",
+  "slug": "zakat",
+  "version": "1.0.0",
+  "type": "static-web-app",
+  "languages": [
+    "ar",
+    "en"
+  ],
+  "dir": "rtl",
+  "description": "احسب زكاة مالك: النقد والذهب والأصول ناقص الديون، مع النصاب بسعر جرام الذهب.",
+  "entry": "index.html",
+  "features": [
+    "عربي + إنجليزي",
+    "موبايل أولاً",
+    "بدون مكتبات خارجية",
+    "بدون سيرفر"
+  ],
+  "price_egp": 350,
+  "ads": {
+    "slots": [
+      "zakat-top"
+    ],
+    "empty_slots_hidden": true
+  },
+  "contact": {
+    "channel": "store"
+  }
+}

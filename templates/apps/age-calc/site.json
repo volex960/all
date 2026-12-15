@@ -1,0 +1,29 @@
+{
+  "name": "حاسبة العمر والتواريخ",
+  "slug": "age-calc",
+  "version": "1.0.0",
+  "type": "static-web-app",
+  "languages": [
+    "ar",
+    "en"
+  ],
+  "dir": "rtl",
+  "description": "اعرف عمرك بالظبط بالسنين والشهور والأيام، والفرق بين أي تاريخين، وكام يوم باقي لعيد ميلادك.",
+  "entry": "index.html",
+  "features": [
+    "عربي + إنجليزي",
+    "موبايل أولاً",
+    "بدون مكتبات خارجية",
+    "بدون سيرفر"
+  ],
+  "price_egp": 350,
+  "ads": {
+    "slots": [
+      "age-calc-top"
+    ],
+    "empty_slots_hidden": true
+  },
+  "contact": {
+    "channel": "store"
+  }
+}

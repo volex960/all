@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة نقطة التعادل — مشروعك يبدأ يكسب عند كام؟</title>
+<meta name="description" content="احسب نقطة التعادل لمشروعك: التكاليف الثابتة والمتغيرة وسعر البيع، واعرف كام وحدة لازم تبيعها عشان تغطي مصاريفك.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#10201a;--ink2:#5d6d66;--line:#e4ebe6;--accent:#0f7a58;--soft:#f5f8f7;--warn:#b42318}
+*{box-sizing:border-box}
+body{margin:0;background:#fbfcfc;color:var(--ink);font-family:"Cairo",system-ui,Tahoma,Arial,sans-serif;line-height:1.75}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 56px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+h1{font-size:22px;margin:0}
+.sub{color:var(--ink2);font-size:13.5px;margin:0 0 16px}
+.lang{border:1px solid var(--line);background:#fff;border-radius:9px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer;color:var(--ink)}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+label{display:block;font-size:12.5px;color:#3c4a44;margin:0 0 4px}
+input,select,textarea{width:100%;font:inherit;font-size:15px;padding:9px 11px;border:1px solid #dbe4e0;border-radius:10px;background:#fff}
+textarea{min-height:150px;resize:vertical}
+.hint{font-size:11.5px;color:#8a9a94;margin-top:3px}
+.btn{display:inline-block;background:var(--accent);color:#fff;border:1px solid var(--accent);border-radius:10px;padding:10px 18px;font:inherit;font-size:15px;cursor:pointer}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.out{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:16px}
+@media(max-width:600px){.out{grid-template-columns:1fr}}
+.out div{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:11px 13px}
+.out b{display:block;font-size:20px;line-height:1.35}
+.out span{font-size:12px;color:var(--ink2)}
+.err{background:#fdf0ee;border:1px solid #f4c9c2;color:#8a2018;border-radius:10px;padding:9px 12px;margin-top:11px;font-size:13px;display:none}
+.note{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-size:12.5px;color:var(--ink2);margin-top:16px}
+.ad-slot{margin:16px 0;min-height:0}
+footer{color:#93a19b;font-size:12px;margin-top:24px;text-align:center}
+table{width:100%%;border-collapse:collapse;margin-top:14px;font-size:13px}
+th,td{padding:7px 8px;border-bottom:1px solid #eef2f0;text-align:start}
+th{background:var(--soft);font-weight:600;color:#4c545c;font-size:12.5px}
+@media print{.actions,.ad-slot,footer,.lang{display:none}body{background:#fff}.card{border:0;padding:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><h1 id="t"></h1><button class="lang" id="lang">EN</button></div>
+  <p class="sub" id="s"></p>
+  <div class="card" id="form"></div>
+  <div class="ad-slot" data-ad="breakeven-top" hidden></div>
+  <div class="out" id="out" hidden></div>
+  <div id="extra"></div>
+  <div class="note" id="note"></div>
+  <footer>حاسبة نقطة التعادل · VIZORA</footer>
+</div>
+<script>
+var LANG = 'ar';
+var T = {"ar": {"title": "حاسبة نقطة التعادل", "sub": "اكتب تكاليفك الثابتة وسعر البيع وتكلفة الوحدة، واعرف كام وحدة لازم تبيعها عشان تغطي مصاريفك وتبدأ تكسب.", "btn": "احسب نقطة التعادل", "f_fixed": "التكاليف الثابتة شهرياً (ج.م)", "f_price": "سعر بيع الوحدة (ج.م)", "f_var": "التكلفة المتغيرة للوحدة (ج.م)", "f_volume": "عدد الوحدات المتوقع تبيعه في الشهر", "h_volume": "اختياري — لو كتبته هيحسب ربحك المتوقع.", "note": "نقطة التعادل = التكاليف الثابتة ÷ (سعر الوحدة − التكلفة المتغيرة). تحت الرقم ده إنت بتخسر، وفوقه بتكسب.", "l_units": "نقطة التعادل (وحدات)", "l_value": "نقطة التعادل (بالقيمة)", "l_margin": "هامش المساهمة للوحدة", "l_profit": "الربح المتوقع شهرياً", "err1": "التكاليف الثابتة لازم تكون أكبر من صفر.", "err2": "سعر البيع لازم يكون أكبر من التكلفة المتغيرة."}, "en": {"title": "Break-even Calculator", "sub": "Enter fixed costs, unit price and unit variable cost to see how many units you must sell to cover your costs.", "btn": "Calculate break-even", "f_fixed": "Fixed costs per month", "f_price": "Unit selling price", "f_var": "Variable cost per unit", "f_volume": "Expected units sold per month", "h_volume": "Optional — fill it to get your expected monthly profit.", "note": "Break-even units = fixed costs ÷ (price − variable cost). Below that number you lose money; above it you profit.", "l_units": "Break-even (units)", "l_value": "Break-even (value)", "l_margin": "Contribution per unit", "l_profit": "Expected monthly profit", "err1": "Fixed costs must be above zero.", "err2": "Selling price must be higher than the variable cost."}};
+var FIELDS = [{"id": "fixed", "type": "number", "value": "15000", "step": "100", "min": 0}, {"id": "price", "type": "number", "value": "120", "step": "1", "min": 0}, {"id": "var", "type": "number", "value": "70", "step": "1", "min": 0}, {"id": "volume", "type": "number", "value": "400", "step": "10", "min": 0, "hint": 1}];
+var EXTRA = {"ar": "", "en": ""};
+function el(id){return document.getElementById(id);}
+function fmt(x,d){var o={maximumFractionDigits:(d===undefined?0:d),minimumFractionDigits:(d===undefined?0:d)};return new Intl.NumberFormat(LANG==='ar'?'ar-EG':'en-US',o).format(x);}
+function num(id){var v=parseFloat(el(id).value);return isFinite(v)?v:0;}
+function render(){
+  document.documentElement.lang=LANG; document.documentElement.dir=(LANG==='ar'?'rtl':'ltr');
+  el('t').textContent=T[LANG].title; el('s').textContent=T[LANG].sub;
+  el('lang').textContent=(LANG==='ar'?'EN':'ع');
+  var h='<div class="grid">';
+  FIELDS.forEach(function(f){
+    var lab=T[LANG]['f_'+f.id]||f.id;
+    h+='<div>';
+    if(f.type==='textarea'){h+='<label for="'+f.id+'">'+lab+'</label><textarea id="'+f.id+'"></textarea>';}
+    else if(f.type==='select'){h+='<label for="'+f.id+'">'+lab+'</label><select id="'+f.id+'">'+f.options.map(function(o){return '<option value="'+o.v+'">'+(T[LANG]['o_'+f.id+'_'+o.v]||o.v)+'</option>';}).join('')+'</select>';}
+    else {h+='<label for="'+f.id+'">'+lab+'</label><input id="'+f.id+'" type="'+f.type+'"'+(f.value!==undefined?' value="'+f.value+'"':'')+(f.step?' step="'+f.step+'"':'')+(f.min!==undefined?' min="'+f.min+'"':'')+'>';}
+    if(f.hint) h+='<div class="hint">'+(T[LANG]['h_'+f.id]||'')+'</div>';
+    h+='</div>';
+  });
+  h+='</div><div class="actions"><button class="btn" id="calc">'+T[LANG].btn+'</button></div><div class="err" id="err"></div>';
+  el('form').innerHTML=h;
+  try{
+    FIELDS.forEach(function(f){
+      var m=location.search.match(new RegExp('[?&]'+f.id+'=([^&]*)'));
+      if(m && document.getElementById(f.id)) document.getElementById(f.id).value=decodeURIComponent(m[1]);
+    });
+  }catch(e){}
+  el('extra').innerHTML=EXTRA[LANG];
+  el('note').innerHTML=T[LANG].note;
+  el('calc').addEventListener('click',calc);
+  if(document.getElementById('text')) document.getElementById('text').addEventListener('input',calc);
+  calc();
+}
+function showErr(m){var e=el('err');if(m){e.textContent=m;e.style.display='block';el('out').hidden=true;return true;}e.style.display='none';return false;}
+function showOut(items){
+  var h='';
+  items.forEach(function(it){h+='<div><b>'+it[1]+'</b><span>'+it[0]+'</span></div>';});
+  var o=el('out'); o.innerHTML=h; o.hidden=false;
+}
+
+function calc(){
+  var fixed=num('fixed'), price=num('price'), varc=num('var'), vol=num('volume');
+  if(fixed<=0){ if(showErr(T[LANG].err1)) return; }
+  if(price<=varc){ if(showErr(T[LANG].err2)) return; }
+  showErr('');
+  var margin=price-varc, units=fixed/margin, value=units*price, profit=vol*margin-fixed;
+  var cur=(LANG==='ar'?'ج.م':'EGP');
+  showOut([[T[LANG].l_units, fmt(Math.ceil(units))],
+           [T[LANG].l_value, fmt(value)+' '+cur],
+           [T[LANG].l_margin, fmt(margin)+' '+cur]]);
+  var h='<table><tr><th>'+T[LANG].l_profit+'</th><td style="color:'+(profit>=0?'#0f7a58':'#b42318')+'"><b>'+fmt(profit)+' '+cur+'</b></td></tr></table>';
+  el('extra').innerHTML=h;
+}
+
+var _q=(location.search.match(/[?&]lang=(ar|en)/)||[])[1]; if(_q) LANG=_q;
+el('lang').addEventListener('click',function(){LANG=(LANG==='ar'?'en':'ar');render();});
+render();
+</script>
+</body>
+</html>

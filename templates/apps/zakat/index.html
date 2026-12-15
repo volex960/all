@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة الزكاة — النصاب والزكاة الواجبة</title>
+<meta name="description" content="احسب زكاة مالك: النقد والذهب والأصول ناقص الديون، مع النصاب بسعر جرام الذهب.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#10201a;--ink2:#5d6d66;--line:#e4ebe6;--accent:#0f7a58;--soft:#f5f8f7;--warn:#b42318}
+*{box-sizing:border-box}
+body{margin:0;background:#fbfcfc;color:var(--ink);font-family:"Cairo",system-ui,Tahoma,Arial,sans-serif;line-height:1.75}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 56px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+h1{font-size:22px;margin:0}
+.sub{color:var(--ink2);font-size:13.5px;margin:0 0 16px}
+.lang{border:1px solid var(--line);background:#fff;border-radius:9px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer;color:var(--ink)}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+label{display:block;font-size:12.5px;color:#3c4a44;margin:0 0 4px}
+input,select,textarea{width:100%;font:inherit;font-size:15px;padding:9px 11px;border:1px solid #dbe4e0;border-radius:10px;background:#fff}
+textarea{min-height:150px;resize:vertical}
+.hint{font-size:11.5px;color:#8a9a94;margin-top:3px}
+.btn{display:inline-block;background:var(--accent);color:#fff;border:1px solid var(--accent);border-radius:10px;padding:10px 18px;font:inherit;font-size:15px;cursor:pointer}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.out{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:16px}
+@media(max-width:600px){.out{grid-template-columns:1fr}}
+.out div{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:11px 13px}
+.out b{display:block;font-size:20px;line-height:1.35}
+.out span{font-size:12px;color:var(--ink2)}
+.err{background:#fdf0ee;border:1px solid #f4c9c2;color:#8a2018;border-radius:10px;padding:9px 12px;margin-top:11px;font-size:13px;display:none}
+.note{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-size:12.5px;color:var(--ink2);margin-top:16px}
+.ad-slot{margin:16px 0;min-height:0}
+footer{color:#93a19b;font-size:12px;margin-top:24px;text-align:center}
+table{width:100%%;border-collapse:collapse;margin-top:14px;font-size:13px}
+th,td{padding:7px 8px;border-bottom:1px solid #eef2f0;text-align:start}
+th{background:var(--soft);font-weight:600;color:#4c545c;font-size:12.5px}
+@media print{.actions,.ad-slot,footer,.lang{display:none}body{background:#fff}.card{border:0;padding:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><h1 id="t"></h1><button class="lang" id="lang">EN</button></div>
+  <p class="sub" id="s"></p>
+  <div class="card" id="form"></div>
+  <div class="ad-slot" data-ad="zakat-top" hidden></div>
+  <div class="out" id="out" hidden></div>
+  <div id="extra"></div>
+  <div class="note" id="note"></div>
+  <footer>حاسبة الزكاة · VIZORA</footer>
+</div>
+<script>
+var LANG = 'ar';
+var T = {"ar": {"title": "حاسبة الزكاة", "sub": "احسب زكاة مالك: النقد والذهب والأصول ناقص الديون، والنصاب بسعر جرام الذهب اللي تكتبه.", "btn": "احسب الزكاة", "f_cash": "النقد والمدخرات (ج.م)", "f_gold": "الذهب (جرام)", "f_silver": "الفضة (جرام)", "f_business": "أصول للتجارة (ج.م)", "f_debts": "ديون عليك (ج.م)", "f_price": "سعر جرام الذهب النهاردة (ج.م)", "h_price": "النصاب = ٨٥ جرام × سعر الجرام. اكتب السعر بنفسك عشان الحساب يبقى صح.", "note": "النصاب هنا محسوب على ٨٥ جرام ذهب. لو مالك أقل من النصاب مفيش زكاة. النسبة ٢٫٥٪ على صافي ما تملكه بعد الديون.", "l_total": "صافي المال", "l_nisab": "النصاب", "l_due": "الزكاة الواجبة", "err1": "اكتب سعر جرام الذهب الأول عشان نقدر نحسب النصاب.", "err2": "سعر الجرام لازم يكون أكبر من صفر.", "ok": "مالك بلغ النصاب", "no": "مالك أقل من النصاب — مفيش زكاة"}, "en": {"title": "Zakat Calculator", "sub": "Work out zakat on your cash, gold and business assets minus debts, using the gold price you enter.", "btn": "Calculate", "f_cash": "Cash & savings", "f_gold": "Gold (grams)", "f_silver": "Silver (grams)", "f_business": "Business assets", "f_debts": "Debts you owe", "f_price": "Gold price per gram today", "h_price": "Nisab = 85 g × the gram price. Enter the price yourself so the maths stays correct.", "note": "Nisab is based on 85 g of gold. If your wealth is below nisab, no zakat is due. The rate is 2.5% of net wealth after debts.", "l_total": "Net wealth", "l_nisab": "Nisab", "l_due": "Zakat due", "err1": "Enter the gold price per gram first.", "err2": "The gram price must be above zero.", "ok": "You are above nisab", "no": "Below nisab — no zakat due"}};
+var FIELDS = [{"id": "cash", "type": "number", "value": "0", "step": "100", "min": 0}, {"id": "gold", "type": "number", "value": "0", "step": "1", "min": 0}, {"id": "silver", "type": "number", "value": "0", "step": "1", "min": 0}, {"id": "business", "type": "number", "value": "0", "step": "100", "min": 0}, {"id": "debts", "type": "number", "value": "0", "step": "100", "min": 0}, {"id": "price", "type": "number", "value": "", "step": "1", "min": 0, "hint": 1}];
+var EXTRA = {"ar": "", "en": ""};
+function el(id){return document.getElementById(id);}
+function fmt(x,d){var o={maximumFractionDigits:(d===undefined?0:d),minimumFractionDigits:(d===undefined?0:d)};return new Intl.NumberFormat(LANG==='ar'?'ar-EG':'en-US',o).format(x);}
+function num(id){var v=parseFloat(el(id).value);return isFinite(v)?v:0;}
+function render(){
+  document.documentElement.lang=LANG; document.documentElement.dir=(LANG==='ar'?'rtl':'ltr');
+  el('t').textContent=T[LANG].title; el('s').textContent=T[LANG].sub;
+  el('lang').textContent=(LANG==='ar'?'EN':'ع');
+  var h='<div class="grid">';
+  FIELDS.forEach(function(f){
+    var lab=T[LANG]['f_'+f.id]||f.id;
+    h+='<div>';
+    if(f.type==='textarea'){h+='<label for="'+f.id+'">'+lab+'</label><textarea id="'+f.id+'"></textarea>';}
+    else if(f.type==='select'){h+='<label for="'+f.id+'">'+lab+'</label><select id="'+f.id+'">'+f.options.map(function(o){return '<option value="'+o.v+'">'+(T[LANG]['o_'+f.id+'_'+o.v]||o.v)+'</option>';}).join('')+'</select>';}
+    else {h+='<label for="'+f.id+'">'+lab+'</label><input id="'+f.id+'" type="'+f.type+'"'+(f.value!==undefined?' value="'+f.value+'"':'')+(f.step?' step="'+f.step+'"':'')+(f.min!==undefined?' min="'+f.min+'"':'')+'>';}
+    if(f.hint) h+='<div class="hint">'+(T[LANG]['h_'+f.id]||'')+'</div>';
+    h+='</div>';
+  });
+  h+='</div><div class="actions"><button class="btn" id="calc">'+T[LANG].btn+'</button></div><div class="err" id="err"></div>';
+  el('form').innerHTML=h;
+  try{
+    FIELDS.forEach(function(f){
+      var m=location.search.match(new RegExp('[?&]'+f.id+'=([^&]*)'));
+      if(m && document.getElementById(f.id)) document.getElementById(f.id).value=decodeURIComponent(m[1]);
+    });
+  }catch(e){}
+  el('extra').innerHTML=EXTRA[LANG];
+  el('note').innerHTML=T[LANG].note;
+  el('calc').addEventListener('click',calc);
+  if(document.getElementById('text')) document.getElementById('text').addEventListener('input',calc);
+  calc();
+}
+function showErr(m){var e=el('err');if(m){e.textContent=m;e.style.display='block';el('out').hidden=true;return true;}e.style.display='none';return false;}
+function showOut(items){
+  var h='';
+  items.forEach(function(it){h+='<div><b>'+it[1]+'</b><span>'+it[0]+'</span></div>';});
+  var o=el('out'); o.innerHTML=h; o.hidden=false;
+}
+
+function calc(){
+  var cash=num('cash'),gold=num('gold'),silver=num('silver'),biz=num('business'),debts=num('debts'),price=num('price');
+  showErr('');
+  if(price<=0){
+    showOut([[T[LANG].l_total,'—'],[T[LANG].l_nisab,'—'],[T[LANG].l_due,'—']]);
+    el('note').innerHTML = T[LANG].note + '<br><b>' + T[LANG].err1 + '</b>';
+    return;
+  }
+  var goldValue=gold*price, silverValue=silver*price*0.0, total=cash+goldValue+biz-debts;
+  if(total<0) total=0;
+  var nisab=85*price;
+  var due = total>=nisab ? total*0.025 : 0;
+  showOut([[T[LANG].l_total, fmt(total)+' '+(LANG==='ar'?'ج.م':'EGP')],
+           [T[LANG].l_nisab, fmt(nisab)+' '+(LANG==='ar'?'ج.م':'EGP')],
+           [T[LANG].l_due, fmt(due)+' '+(LANG==='ar'?'ج.م':'EGP')]]);
+  el('note').innerHTML = T[LANG].note + '<br><b>' + (total>=nisab?T[LANG].ok:T[LANG].no) + '</b>';
+}
+
+var _q=(location.search.match(/[?&]lang=(ar|en)/)||[])[1]; if(_q) LANG=_q;
+el('lang').addEventListener('click',function(){LANG=(LANG==='ar'?'en':'ar');render();});
+render();
+</script>
+</body>
+</html>

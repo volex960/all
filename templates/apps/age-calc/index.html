@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة العمر — بالسنين والشهور والأيام</title>
+<meta name="description" content="اعرف عمرك بالظبط بالسنين والشهور والأيام، والفرق بين أي تاريخين، وكام يوم باقي لعيد ميلادك.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#10201a;--ink2:#5d6d66;--line:#e4ebe6;--accent:#0f7a58;--soft:#f5f8f7;--warn:#b42318}
+*{box-sizing:border-box}
+body{margin:0;background:#fbfcfc;color:var(--ink);font-family:"Cairo",system-ui,Tahoma,Arial,sans-serif;line-height:1.75}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 56px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+h1{font-size:22px;margin:0}
+.sub{color:var(--ink2);font-size:13.5px;margin:0 0 16px}
+.lang{border:1px solid var(--line);background:#fff;border-radius:9px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer;color:var(--ink)}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+label{display:block;font-size:12.5px;color:#3c4a44;margin:0 0 4px}
+input,select,textarea{width:100%;font:inherit;font-size:15px;padding:9px 11px;border:1px solid #dbe4e0;border-radius:10px;background:#fff}
+textarea{min-height:150px;resize:vertical}
+.hint{font-size:11.5px;color:#8a9a94;margin-top:3px}
+.btn{display:inline-block;background:var(--accent);color:#fff;border:1px solid var(--accent);border-radius:10px;padding:10px 18px;font:inherit;font-size:15px;cursor:pointer}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.out{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:16px}
+@media(max-width:600px){.out{grid-template-columns:1fr}}
+.out div{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:11px 13px}
+.out b{display:block;font-size:20px;line-height:1.35}
+.out span{font-size:12px;color:var(--ink2)}
+.err{background:#fdf0ee;border:1px solid #f4c9c2;color:#8a2018;border-radius:10px;padding:9px 12px;margin-top:11px;font-size:13px;display:none}
+.note{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-size:12.5px;color:var(--ink2);margin-top:16px}
+.ad-slot{margin:16px 0;min-height:0}
+footer{color:#93a19b;font-size:12px;margin-top:24px;text-align:center}
+table{width:100%%;border-collapse:collapse;margin-top:14px;font-size:13px}
+th,td{padding:7px 8px;border-bottom:1px solid #eef2f0;text-align:start}
+th{background:var(--soft);font-weight:600;color:#4c545c;font-size:12.5px}
+@media print{.actions,.ad-slot,footer,.lang{display:none}body{background:#fff}.card{border:0;padding:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><h1 id="t"></h1><button class="lang" id="lang">EN</button></div>
+  <p class="sub" id="s"></p>
+  <div class="card" id="form"></div>
+  <div class="ad-slot" data-ad="age-calc-top" hidden></div>
+  <div class="out" id="out" hidden></div>
+  <div id="extra"></div>
+  <div class="note" id="note"></div>
+  <footer>حاسبة العمر والتواريخ · VIZORA</footer>
+</div>
+<script>
+var LANG = 'ar';
+var T = {"ar": {"title": "حاسبة العمر والتواريخ", "sub": "اعرف عمرك بالسنين والشهور والأيام، والفرق بين أي تاريخين، والأيام الباقية لعيد ميلادك.", "btn": "احسب", "f_birth": "تاريخ الميلاد", "f_other": "تاريخ تاني (اختياري)", "h_other": "لو سيبته فاضي، هيقارن النهاردة.", "note": "الحساب بيستخدم التقويم الميلادي، وبيحسب الشهور بأيامها الحقيقية (٢٨/٢٩/٣٠/٣١).", "l_age": "العمر", "l_days": "إجمالي الأيام", "l_next": "باقي لعيد ميلادك", "err1": "اكتب تاريخ ميلاد صحيح.", "err2": "التاريخ التاني لازم يكون بعد الميلاد."}, "en": {"title": "Age & Date Calculator", "sub": "Your exact age in years, months and days, the gap between any two dates, and days until your next birthday.", "btn": "Calculate", "f_birth": "Date of birth", "f_other": "Another date (optional)", "h_other": "Leave it empty to compare with today.", "note": "Uses the Gregorian calendar with real month lengths (28/29/30/31).", "l_age": "Age", "l_days": "Total days", "l_next": "Days to next birthday", "err1": "Enter a valid date of birth.", "err2": "The second date must be after the birth date."}};
+var FIELDS = [{"id": "birth", "type": "date", "value": "1993-07-22"}, {"id": "other", "type": "date", "value": "", "hint": 1}];
+var EXTRA = {"ar": "", "en": ""};
+function el(id){return document.getElementById(id);}
+function fmt(x,d){var o={maximumFractionDigits:(d===undefined?0:d),minimumFractionDigits:(d===undefined?0:d)};return new Intl.NumberFormat(LANG==='ar'?'ar-EG':'en-US',o).format(x);}
+function num(id){var v=parseFloat(el(id).value);return isFinite(v)?v:0;}
+function render(){
+  document.documentElement.lang=LANG; document.documentElement.dir=(LANG==='ar'?'rtl':'ltr');
+  el('t').textContent=T[LANG].title; el('s').textContent=T[LANG].sub;
+  el('lang').textContent=(LANG==='ar'?'EN':'ع');
+  var h='<div class="grid">';
+  FIELDS.forEach(function(f){
+    var lab=T[LANG]['f_'+f.id]||f.id;
+    h+='<div>';
+    if(f.type==='textarea'){h+='<label for="'+f.id+'">'+lab+'</label><textarea id="'+f.id+'"></textarea>';}
+    else if(f.type==='select'){h+='<label for="'+f.id+'">'+lab+'</label><select id="'+f.id+'">'+f.options.map(function(o){return '<option value="'+o.v+'">'+(T[LANG]['o_'+f.id+'_'+o.v]||o.v)+'</option>';}).join('')+'</select>';}
+    else {h+='<label for="'+f.id+'">'+lab+'</label><input id="'+f.id+'" type="'+f.type+'"'+(f.value!==undefined?' value="'+f.value+'"':'')+(f.step?' step="'+f.step+'"':'')+(f.min!==undefined?' min="'+f.min+'"':'')+'>';}
+    if(f.hint) h+='<div class="hint">'+(T[LANG]['h_'+f.id]||'')+'</div>';
+    h+='</div>';
+  });
+  h+='</div><div class="actions"><button class="btn" id="calc">'+T[LANG].btn+'</button></div><div class="err" id="err"></div>';
+  el('form').innerHTML=h;
+  try{
+    FIELDS.forEach(function(f){
+      var m=location.search.match(new RegExp('[?&]'+f.id+'=([^&]*)'));
+      if(m && document.getElementById(f.id)) document.getElementById(f.id).value=decodeURIComponent(m[1]);
+    });
+  }catch(e){}
+  el('extra').innerHTML=EXTRA[LANG];
+  el('note').innerHTML=T[LANG].note;
+  el('calc').addEventListener('click',calc);
+  if(document.getElementById('text')) document.getElementById('text').addEventListener('input',calc);
+  calc();
+}
+function showErr(m){var e=el('err');if(m){e.textContent=m;e.style.display='block';el('out').hidden=true;return true;}e.style.display='none';return false;}
+function showOut(items){
+  var h='';
+  items.forEach(function(it){h+='<div><b>'+it[1]+'</b><span>'+it[0]+'</span></div>';});
+  var o=el('out'); o.innerHTML=h; o.hidden=false;
+}
+
+function parseD(v){ if(!v) return null; var p=v.split('-'); if(p.length!==3) return null; var d=new Date(+p[0],+p[1]-1,+p[2]); return isNaN(d)?null:d; }
+function diffYMD(a,b){
+  var y=b.getFullYear()-a.getFullYear(), m=b.getMonth()-a.getMonth(), d=b.getDate()-a.getDate();
+  if(d<0){ m--; var prev=new Date(b.getFullYear(),b.getMonth(),0); d+=prev.getDate(); }
+  if(m<0){ y--; m+=12; }
+  return [y,m,d];
+}
+function calc(){
+  var birth=parseD(el('birth').value), other=parseD(el('other').value)||new Date();
+  if(!birth){ if(showErr(T[LANG].err1)) return; }
+  if(other<birth){ if(showErr(T[LANG].err2)) return; }
+  showErr('');
+  var ymd=diffYMD(birth,other);
+  var days=Math.floor((other-birth)/86400000);
+  var next=new Date(other.getFullYear(),birth.getMonth(),birth.getDate());
+  if(next<other) next=new Date(other.getFullYear()+1,birth.getMonth(),birth.getDate());
+  var toNext=Math.ceil((next-other)/86400000);
+  var ageStr = ymd[0]+(LANG==='ar'?' سنة ':'y ')+ymd[1]+(LANG==='ar'?' شهر ':'m ')+ymd[2]+(LANG==='ar'?' يوم':'d');
+  showOut([[T[LANG].l_age, ageStr],
+           [T[LANG].l_days, fmt(days)],
+           [T[LANG].l_next, fmt(toNext)+(LANG==='ar'?' يوم':' days')]]);
+}
+
+var _q=(location.search.match(/[?&]lang=(ar|en)/)||[])[1]; if(_q) LANG=_q;
+el('lang').addEventListener('click',function(){LANG=(LANG==='ar'?'en':'ar');render();});
+render();
+</script>
+</body>
+</html>

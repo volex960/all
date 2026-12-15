@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة سعر الساعة للفريلانسر</title>
+<meta name="description" content="احسب سعر ساعتك كفريلانسر من الدخل اللي عايزه، مصاريفك، والوقت القابل للفوترة — واعرف سعر المشروع بسهولة.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#10201a;--ink2:#5d6d66;--line:#e4ebe6;--accent:#0f7a58;--soft:#f5f8f7;--gold:#b8860b}
+*{box-sizing:border-box}
+body{margin:0;background:#fbfcfc;color:var(--ink);font-family:"Cairo",system-ui,Tahoma,Arial,sans-serif;line-height:1.75}
+.wrap{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+h1{font-size:24px;margin:0 0 4px}
+.sub{color:var(--ink2);font-size:14px;margin:0 0 18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:620px){.grid{grid-template-columns:1fr}}
+label{display:block;font-size:13px;color:#3c4a44;margin:0 0 4px}
+input{width:100%;font:inherit;font-size:15px;padding:9px 11px;border:1px solid #dbe4e0;border-radius:10px;background:#fff}
+.hint{font-size:12px;color:#8a9a94;margin-top:3px}
+.btn{display:inline-block;background:var(--accent);color:#fff;border:1px solid var(--accent);border-radius:10px;padding:10px 18px;font:inherit;font-size:15px;cursor:pointer}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.big{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+@media(max-width:620px){.big{grid-template-columns:1fr}}
+.big div{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.big b{display:block;font-size:23px;line-height:1.3}
+.big span{font-size:12.5px;color:var(--ink2)}
+table{width:100%;border-collapse:collapse;margin-top:16px;font-size:13.5px}
+th,td{padding:8px 9px;border-bottom:1px solid #eef2f0;text-align:right}
+th{background:var(--soft);font-weight:600;font-size:12.5px;color:#4c545c}
+.err{background:#fdf0ee;border:1px solid #f4c9c2;color:#8a2018;border-radius:10px;padding:9px 12px;margin-top:12px;font-size:13.5px;display:none}
+.ad-slot{margin:18px 0;min-height:0}
+.note{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13px;color:var(--ink2);margin-top:18px}
+.proj{margin-top:18px;border:1px dashed #cfdad5;border-radius:12px;padding:14px}
+.proj h3{margin:0 0 8px;font-size:15px}
+footer{color:#93a19b;font-size:12.5px;margin-top:26px;text-align:center}
+@media print{.actions,.ad-slot,footer{display:none}body{background:#fff}.card{border:0;padding:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>حاسبة سعر الساعة للفريلانسر</h1>
+  <p class="sub">حدد دخلك الشهري اللي بيكفيك، ومصاريفك، وقد إيه من وقتك بيتفوتر فعلاً — وهتعرف سعر ساعتك وسعر يومك، وأقل سعر تقبل بيه مشروع.</p>
+
+  <div class="card">
+    <div class="grid">
+      <div>
+        <label for="goal">الدخل الشهري اللي عايزه لنفسك (ج.م)</label>
+        <input id="goal" type="number" min="0" step="500" value="20000" inputmode="numeric">
+        <div class="hint">الصافي اللي هيوصلك بعد كل حاجة.</div>
+      </div>
+      <div>
+        <label for="exp">مصاريف الشغل في الشهر (ج.م)</label>
+        <input id="exp" type="number" min="0" step="100" value="1500" inputmode="numeric">
+        <div class="hint">برامج، إنترنت، كهربا، أجهزة.</div>
+      </div>
+      <div>
+        <label for="tax">احتياطي ضرايب ومصاريف غير متوقعة (٪)</label>
+        <input id="tax" type="number" min="0" max="60" step="1" value="15" inputmode="numeric">
+      </div>
+      <div>
+        <label for="days">أيام الشغل في الشهر</label>
+        <input id="days" type="number" min="1" max="31" step="1" value="20" inputmode="numeric">
+      </div>
+      <div>
+        <label for="hours">ساعات الشغل في اليوم</label>
+        <input id="hours" type="number" min="1" max="16" step="0.5" value="6" inputmode="decimal">
+      </div>
+      <div>
+        <label for="billable">نسبة الوقت اللي بيتفوتر (٪)</label>
+        <input id="billable" type="number" min="10" max="100" step="5" value="60" inputmode="numeric">
+        <div class="hint">الباقي تسويق ومكالمات وإدارة — مش بيتفوتر.</div>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn" id="calc">احسب سعري</button>
+    </div>
+    <div class="err" id="err"></div>
+  </div>
+
+  <div class="ad-slot" data-ad="rate-top" hidden></div>
+
+  <div class="big" id="out" hidden>
+    <div><b id="o-hour">—</b><span>سعر الساعة</span></div>
+    <div><b id="o-day">—</b><span>سعر اليوم</span></div>
+    <div><b id="o-week">—</b><span>سعر الأسبوع (٥ أيام)</span></div>
+  </div>
+
+  <div id="detail" hidden>
+    <table>
+      <tbody>
+        <tr><th>الدخل الصافي المطلوب</th><td id="d-goal">—</td></tr>
+        <tr><th>+ مصاريف الشغل</th><td id="d-exp">—</td></tr>
+        <tr><th>+ احتياطي الضرايب والمفاجآت</th><td id="d-tax">—</td></tr>
+        <tr><th>= المطلوب تحصيله شهرياً</th><td id="d-gross">—</td></tr>
+        <tr><th>ساعات الشهر كلها</th><td id="d-hours">—</td></tr>
+        <tr><th>الساعات القابلة للفوترة</th><td id="d-bill">—</td></tr>
+      </tbody>
+    </table>
+
+    <div class="proj">
+      <h3>سعر مشروع</h3>
+      <div class="grid">
+        <div>
+          <label for="ph">عدد ساعات المشروع المتوقعة</label>
+          <input id="ph" type="number" min="0" step="1" value="20" inputmode="numeric">
+        </div>
+        <div>
+          <label for="extra">هامش إضافي (٪) — للمراجعات والمفاجآت</label>
+          <input id="extra" type="number" min="0" step="5" value="15" inputmode="numeric">
+        </div>
+      </div>
+      <div class="big" style="margin-top:14px">
+        <div><b id="o-proj">—</b><span>سعر المشروع</span></div>
+        <div><b id="o-proj-hour">—</b><span>سعر الساعة بعد الهامش</span></div>
+        <div><b id="o-year">—</b><span>دخلك السنوي المتوقع</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="note">الحساب ده أداة تخطيط مش فتوى ضريبية: الاحتياطي اللي بتحدده هنا بتحوشه لنفسك، والضرايب الفعلية بتتحسب حسب بلدك وشكل شغلك. الفكرة إن سعر ساعتك ما يبقاش رقم عشوائي.</div>
+  <footer>حاسبة سعر الساعة للفريلانسر · VIZORA</footer>
+</div>
+<script>
+(function(){
+  var fmt = new Intl.NumberFormat('ar-EG',{maximumFractionDigits:0});
+  var fmt1 = new Intl.NumberFormat('ar-EG',{maximumFractionDigits:1});
+  function n(id){var v=parseFloat(document.getElementById(id).value);return isFinite(v)?v:0;}
+  function egp(x){return fmt.format(Math.round(x))+' ج.م';}
+  function showErr(m){var e=document.getElementById('err');if(m){e.textContent=m;e.style.display='block';}else{e.style.display='none';}}
+  function hide(){document.getElementById('out').hidden=true;document.getElementById('detail').hidden=true;}
+  function calc(){
+    var goal=n('goal'), exp=n('exp'), tax=n('tax'), days=n('days'), hours=n('hours'), bill=n('billable');
+    var ph=n('ph'), extra=n('extra');
+    if(goal<=0){showErr('اكتب الدخل الشهري اللي بتستهدفه.');return hide();}
+    if(days<=0||hours<=0){showErr('أيام وساعات الشغل لازم تكون أكبر من صفر.');return hide();}
+    if(tax<0||tax>=60){showErr('نسبة الاحتياطي لازم تكون بين ٠ و٦٠٪.');return hide();}
+    if(bill<10||bill>100){showErr('نسبة الوقت القابل للفوترة لازم تكون بين ١٠٪ و١٠٠٪.');return hide();}
+    showErr('');
+    var gross = (goal+exp)/(1-tax/100);
+    var allHours = days*hours;
+    var billHours = allHours*bill/100;
+    var hourly = gross/billHours;
+    var daily = hourly*hours;
+    document.getElementById('o-hour').textContent = egp(hourly);
+    document.getElementById('o-day').textContent = egp(daily);
+    document.getElementById('o-week').textContent = egp(daily*5);
+    document.getElementById('d-goal').textContent = egp(goal);
+    document.getElementById('d-exp').textContent = egp(exp);
+    document.getElementById('d-tax').textContent = egp(gross-goal-exp);
+    document.getElementById('d-gross').textContent = egp(gross);
+    document.getElementById('d-hours').textContent = fmt1.format(allHours)+' ساعة';
+    document.getElementById('d-bill').textContent = fmt1.format(billHours)+' ساعة';
+    var projRate = hourly*(1+extra/100);
+    document.getElementById('o-proj').textContent = egp(projRate*ph);
+    document.getElementById('o-proj-hour').textContent = egp(projRate);
+    document.getElementById('o-year').textContent = egp(gross*12);
+    document.getElementById('out').hidden=false;
+    document.getElementById('detail').hidden=false;
+  }
+  document.getElementById('calc').addEventListener('click',calc);
+  ['ph','extra'].forEach(function(id){document.getElementById(id).addEventListener('input',function(){if(!document.getElementById('detail').hidden)calc();});});
+  calc();
+})();
+</script>
+</body>
+</html>

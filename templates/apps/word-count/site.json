@@ -1,0 +1,29 @@
+{
+  "name": "عدّاد الكلمات والحروف",
+  "slug": "word-count",
+  "version": "1.0.0",
+  "type": "static-web-app",
+  "languages": [
+    "ar",
+    "en"
+  ],
+  "dir": "rtl",
+  "description": "الصق أي نص واعرف عدد الكلمات والحروف والأسطر ووقت القراءة — بيدعم العربي والإنجليزي.",
+  "entry": "index.html",
+  "features": [
+    "عربي + إنجليزي",
+    "موبايل أولاً",
+    "بدون مكتبات خارجية",
+    "بدون سيرفر"
+  ],
+  "price_egp": 350,
+  "ads": {
+    "slots": [
+      "word-count-top"
+    ],
+    "empty_slots_hidden": true
+  },
+  "contact": {
+    "channel": "store"
+  }
+}

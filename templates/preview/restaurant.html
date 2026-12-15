@@ -1,0 +1,155 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>مطعم</title><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet"><style>:root{
+  --bg:#fdf7f0;--card:#ffffff;--ink:#2a1a12;--ink2:#6b5a4e;--accent:#b3441e;--accent-d:#7d2a10;
+  --line:#f0e2d4;--soft:#fbeee1;--radius:14px;--shadow:0 1px 2px rgba(16,32,26,.05),0 8px 24px rgba(16,32,26,.06);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cairo",system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.75;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+img{max-width:100%;height:auto}
+.wrap{max-width:1060px;margin:0 auto;padding:0 16px}
+/* header */
+.site-head{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.2) blur(8px);border-bottom:1px solid var(--line)}
+.site-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-top:14px;padding-bottom:10px}
+.brand-sec,.nav-sec,.search-sec{min-width:0}
+.brand{font-weight:800;font-size:1.3rem;color:var(--ink);letter-spacing:-.2px}
+.brand span{color:var(--accent)}
+.nav-sec{flex:1 1 100%;order:3;margin-top:2px}
+.search-sec{order:2;margin-inline-start:auto}
+.nav{width:100%}
+.nav ul{display:flex;gap:14px 16px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+@media(min-width:760px){
+  .nav-sec{flex:0 1 auto;order:2;margin:0 0 0 auto}
+  .search-sec{margin-inline-start:0}
+  .nav{width:auto}
+  .nav ul{gap:18px}
+}
+.nav li{flex:0 0 auto}
+.nav a{color:var(--ink2);font-size:.95rem;font-weight:600;white-space:nowrap}
+.nav a:hover{color:var(--accent)}
+.search{display:flex;gap:6px;align-items:center;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:4px 6px 4px 12px}
+.search input{border:0;background:transparent;outline:none;font:inherit;font-size:.9rem;width:130px;color:var(--ink)}
+.search button{border:0;background:var(--accent);color:#fff;font:inherit;font-size:.85rem;font-weight:700;border-radius:999px;padding:7px 14px;cursor:pointer}
+/* layout */
+.layout{display:block;padding-top:22px;padding-bottom:40px}
+.main{min-width:0}
+.side{margin-top:22px}
+@media(min-width:900px){
+  .layout{display:grid;grid-template-columns:1fr 300px;gap:26px;align-items:start}
+  .side{margin-top:0;position:sticky;top:80px}
+}
+/* hero */
+.hero{background:linear-gradient(135deg,var(--accent) 0%,var(--accent-d) 100%);color:#fff;border-radius:18px;padding:26px 22px;margin-bottom:20px;box-shadow:var(--shadow)}
+.hero h1{margin:0 0 6px;font-size:1.5rem;line-height:1.4;font-weight:800}
+.hero p{margin:0;opacity:.9;font-size:.95rem}
+.hero .pill{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:4px 12px;font-size:.8rem;font-weight:700;margin-bottom:12px}
+/* cards */
+.jobs{display:grid;gap:14px}
+@media(min-width:760px){.jobs{grid-template-columns:1fr 1fr}}
+.job{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);transition:transform .15s ease,box-shadow .15s ease}
+.job:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(16,32,26,.06),0 12px 28px rgba(16,32,26,.09)}
+.job-title{margin:0 0 10px;font-size:1.12rem;line-height:1.5;font-weight:800}
+.job-title a{color:var(--ink)}
+.job-title a:hover{color:var(--accent)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.chip{background:var(--soft);color:var(--accent);border-radius:999px;padding:3px 11px;font-size:.78rem;font-weight:700}
+.job-ex{margin:0 0 14px;color:var(--ink2);font-size:.94rem}
+.job-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:12px;font-size:.85rem}
+.date{color:var(--ink2)}
+.more{font-weight:800;font-size:.88rem;color:var(--accent);white-space:nowrap}
+/* sidebar */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:16px;box-shadow:var(--shadow)}
+.card-h{margin:0 0 12px;font-size:1rem;font-weight:800;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.tags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.tags a{display:inline-flex;gap:6px;align-items:center;background:var(--soft);color:var(--ink);border-radius:999px;padding:5px 12px;font-size:.85rem;font-weight:600}
+.tags a span{color:var(--ink2);font-size:.78rem}
+.tags a:hover{background:var(--accent);color:#fff}
+.tags a:hover span{color:rgba(255,255,255,.8)}
+/* post page */
+.post{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+.post-title{margin:0 0 12px;font-size:1.6rem;line-height:1.45;font-weight:800}
+.post-body{font-size:1.02rem}
+.post-body h2,.post-body h3{margin:22px 0 8px;line-height:1.5}
+.post-body p{margin:0 0 14px}
+.post-body img{border-radius:10px;margin:8px 0}
+.post-body blockquote{margin:16px 0;padding:10px 16px;border-inline-start:3px solid var(--accent);background:var(--soft);border-radius:8px;color:var(--ink2)}
+.post-body a{text-decoration:underline}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:18px;font-weight:800;font-size:.9rem}
+/* footer */
+.site-foot{background:#24140d;color:#d9e6df;padding:22px 0;margin-top:10px;font-size:.9rem}
+.site-foot .wrap{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.site-foot a{color:#fff;font-weight:700;text-decoration:underline}
+.site-foot .fine{opacity:.65;font-size:.82rem}
+@media(max-width:600px){
+  .hero h1{font-size:1.25rem}
+  .post-title{font-size:1.3rem}
+  .search input{width:96px}
+  .nav ul{gap:12px}
+}
+</style></head><body><header class="site-head">
+  <div class="wrap site-top">
+    <div class="section brand-sec"><a class="brand" href="#">مطعم<span>.</span></a></div>
+    <div class="section nav-sec"><nav class="nav"><ul><li><a href="#">الرئيسية</a></li><li><a href="#">القائمة</a></li><li><a href="#">العروض</a></li><li><a href="#">عننا</a></li><li><a href="#">اتصل بنا</a></li></ul></nav></div>
+    <div class="section search-sec"><form class="search" onsubmit="return false" role="search">
+      <input aria-label="ابحث في المدونة" placeholder="ابحث…" type="search"/>
+      <button type="submit">بحث</button>
+    </form></div>
+  </div>
+</header>
+<div class="wrap layout">
+  <main class="main">
+    <div class="hero">
+      <span class="pill">قائمة النهارده</span>
+      <h1>أكل بيتي بطعم البيت</h1>
+      <p>كل طبق بسعره ومكوناته، وتقدر تطلب على التليفون أو من المحل على طول.</p>
+    </div>
+    <div class="jobs">
+      <article class="job">
+        <h2 class="job-title"><a href="#">كفتة مشوية على الفحم</a></h2>
+        <div class="price"><bdi>180</bdi> ج <span>· مع أرز وسلطة</span></div>
+        <div class="chips"><a class="chip" href="#">أطباق رئيسية</a></div>
+        <p class="job-ex">لحمة بلدي مفرومة طازة كل يوم، متتبّلة ومشوية على الفحم، بتتقدم مع أرز بالشعرية وسلطة بلدي.</p>
+        <div class="job-foot"><span class="date">طبق اليوم</span><a class="more" href="#">اطلب ←</a></div>
+      </article>
+      <article class="job">
+        <h2 class="job-title"><a href="#">ملوخية بالدجاج</a></h2>
+        <div class="price"><bdi>95</bdi> ج <span>· طبق فردي</span></div>
+        <div class="chips"><a class="chip" href="#">أطباق رئيسية</a><a class="chip" href="#">بيتي</a></div>
+        <p class="job-ex">ملوخية خضرا مقطّعة بالسكين، مع دجاج بلدي وأرز مصري. الطبق اللي كل الناس بترجع له.</p>
+        <div class="job-foot"><span class="date">طبق اليوم</span><a class="more" href="#">اطلب ←</a></div>
+      </article>
+      <article class="job">
+        <h2 class="job-title"><a href="#">أم علي بالمكسرات</a></h2>
+        <div class="price"><bdi>60</bdi> ج <span>· للفرد</span></div>
+        <div class="chips"><a class="chip" href="#">حلويات</a></div>
+        <p class="job-ex">أم علي باللبن الطازة والمكسرات، تتقدم سخنة من الفرن على طول.</p>
+        <div class="job-foot"><span class="date">حلو النهارده</span><a class="more" href="#">اطلب ←</a></div>
+      </article>
+      <article class="job">
+        <h2 class="job-title"><a href="#">عصير قصب طازة</a></h2>
+        <div class="price"><bdi>20</bdi> ج <span>· كوباية كبيرة</span></div>
+        <div class="chips"><a class="chip" href="#">مشروبات</a></div>
+        <p class="job-ex">قصب بيتعصر في المحل على الطلب، من غير سكر مضاف.</p>
+        <div class="job-foot"><span class="date">طول اليوم</span><a class="more" href="#">اطلب ←</a></div>
+      </article>
+    </div>
+    <div class="pager"><a class="more" href="#">أقدم ←</a></div>
+  </main>
+  <aside class="side">
+    <div class="card">
+      <h3 class="card-h">أقسام القائمة</h3>
+      <ul class="tags"><li><a href="#">مقبلات <span>6</span></a></li><li><a href="#">رئيسية <span>12</span></a></li><li><a href="#">حلويات <span>5</span></a></li><li><a href="#">مشروبات <span>8</span></a></li></ul>
+    </div>
+    <div class="card">
+      <h3 class="card-h">عن المدونة</h3>
+      <div class="job-ex">مطعم أكل بيتي. عدّل النص ده من التخطيط.</div>
+    </div>
+  </aside>
+</div>
+<footer class="site-foot">
+  <div class="wrap">
+    <div>محتاج موقع أو بوت أو فيديو لمشروعك؟ <a href="mailto:volex131@gmail.com">كلّم VIZORA</a></div>
+    <div class="fine">قالب «مطعم» — مجاني من VIZORA</div>
+  </div>
+</footer>
+</body></html>

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منشئ السيرة الذاتية — اكتب واطبع PDF</title>
+<meta name="description" content="اكتب سيرتك الذاتية في الفورم وشوفها بتتبني قدامك على مقاس A4، واطبعها PDF بضغطة — عربي أو إنجليزي.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#10201a;--ink2:#5d6d66;--line:#e4ebe6;--accent:#0f7a58;--soft:#f5f8f7}
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f4;color:var(--ink);font-family:"Cairo",system-ui,Tahoma,Arial,sans-serif;line-height:1.7}
+.topbar{background:#fff;border-bottom:1px solid var(--line);padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+.topbar b{font-size:16px}
+.btn{background:var(--accent);color:#fff;border:1px solid var(--accent);border-radius:9px;padding:8px 14px;font:inherit;font-size:13.5px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--ink);border-color:#dbe4e0}
+.layout{display:grid;grid-template-columns:minmax(340px,420px) minmax(0,1fr);gap:16px;padding:16px;align-items:start}
+@media(max-width:900px){.layout{grid-template-columns:1fr}}
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+.panel h3{font-size:13.5px;margin:0 0 8px;color:var(--accent)}
+label{display:block;font-size:12px;color:#3c4a44;margin:8px 0 3px}
+input,textarea{width:100%;font:inherit;font-size:13.5px;padding:7px 9px;border:1px solid #dbe4e0;border-radius:8px;background:#fff}
+textarea{min-height:64px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.item{border:1px dashed #dbe4e0;border-radius:9px;padding:9px;margin-bottom:8px}
+.item .del{float:left;color:#b42318;background:none;border:0;cursor:pointer;font:inherit;font-size:12px}
+/* preview */
+.preview{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;overflow:auto;max-width:100%}
+.sheet{width:210mm;min-height:297mm;margin:0 auto;padding:16mm 15mm;background:#fff;color:#111;font-size:11pt;line-height:1.65;box-shadow:0 1px 6px rgba(0,0,0,.08)}
+.sheet h1{font-size:24pt;margin:0;line-height:1.2;color:#0f2a22}
+.sheet .role{font-size:12pt;color:#0f7a58;margin:2px 0 6px}
+.sheet .contact{font-size:9.5pt;color:#444;border-bottom:2px solid #0f7a58;padding-bottom:6px;margin-bottom:10px}
+.sheet h2{font-size:11pt;margin:12px 0 4px;color:#0f7a58;text-transform:uppercase;letter-spacing:.5px}
+.sheet .exp{margin-bottom:7px}
+.sheet .exp b{font-size:10.5pt}
+.sheet .exp .meta{font-size:9pt;color:#666}
+.sheet ul{margin:2px 0 0;padding-inline-start:16px;font-size:10pt}
+.sheet .skills{display:flex;flex-wrap:wrap;gap:5px}
+.sheet .skills span{background:#eef5f1;border-radius:4px;padding:2px 7px;font-size:9.5pt}
+.ad-slot{margin:14px 0;min-height:0}
+footer{color:#93a19b;font-size:12px;text-align:center;padding:10px 16px 30px}
+@media print{
+  body{background:#fff}
+  .topbar,.panel,.ad-slot,footer{display:none!important}
+  .layout{display:block;padding:0}
+  .preview{border:0;padding:0;box-shadow:none}
+  .sheet{box-shadow:none;margin:0;width:auto;min-height:auto;padding:14mm}
+  @page{size:A4;margin:0}
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <b>منشئ السيرة الذاتية</b>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="btn ghost" id="langBtn">English CV</button>
+    <button class="btn ghost" id="reset">مسح الكل</button>
+    <button class="btn" id="print">طباعة / حفظ PDF</button>
+  </div>
+</div>
+
+<div class="layout">
+  <div>
+    <div class="panel">
+      <h3>البيانات الأساسية</h3>
+      <label for="name">الاسم</label><input id="name" value="محمد أحمد">
+      <label for="role">المسمى الوظيفي</label><input id="role" value="محاسب أول">
+      <div class="row2">
+        <div><label for="email">البريد</label><input id="email" value="mohamed@example.com"></div>
+        <div><label for="phone">الهاتف</label><input id="phone" value="01000000000"></div>
+      </div>
+      <div class="row2">
+        <div><label for="city">المدينة</label><input id="city" value="القاهرة"></div>
+        <div><label for="link">لينك (بورتفوليو/لينكدإن)</label><input id="link" value="linkedin.com/in/example"></div>
+      </div>
+      <label for="summary">ملخص في ٢-٣ سطور</label>
+      <textarea id="summary">محاسب بخبرة ٦ سنين في الشركات المتوسطة، متخصص في التقارير الشهرية والإقرارات الضريبية وتقليل الفروقات في الحسابات.</textarea>
+    </div>
+
+    <div class="panel" style="margin-top:12px">
+      <h3>الخبرات</h3>
+      <div id="exps"></div>
+      <button class="btn ghost" id="addExp" style="margin-top:6px">+ خبرة</button>
+    </div>
+
+    <div class="panel" style="margin-top:12px">
+      <h3>التعليم</h3>
+      <label for="edu">المؤهل</label><input id="edu" value="بكالوريوس تجارة — جامعة القاهرة">
+      <label for="eduYear">سنة التخرج</label><input id="eduYear" value="2018">
+    </div>
+
+    <div class="panel" style="margin-top:12px">
+      <h3>المهارات واللغات</h3>
+      <label for="skills">المهارات (بينهم فاصلة)</label>
+      <input id="skills" value="Excel متقدم, تحليل مالي, إقرارات ضريبية, ERP, تقارير IFRS">
+      <label for="langs">اللغات</label>
+      <input id="langs" value="العربي — لغة أم, الإنجليزي — جيد جداً">
+    </div>
+  </div>
+
+  <div>
+    <div class="ad-slot" data-ad="cv-top" hidden></div>
+    <div class="preview">
+      <div class="sheet" id="sheet"></div>
+    </div>
+  </div>
+</div>
+<footer>منشئ السيرة الذاتية · VIZORA</footer>
+
+<script>
+var EN = false;
+var I18N = {
+  ar: {summary:'الملخص المهني', exp:'الخبرات', edu:'التعليم', skills:'المهارات', langs:'اللغات', present:'حتى الآن', grad:'تخرج'},
+  en: {summary:'Professional summary', exp:'Experience', edu:'Education', skills:'Skills', langs:'Languages', present:'Present', grad:'Graduated'}
+};
+var expData = [
+  {title:'محاسب أول', company:'شركة النور للتوريدات', from:'2022', to:'الآن', desc:'إعداد التقارير الشهرية، متابعة المخزون، وتقليل الفروقات ٤٠٪.'},
+  {title:'محاسب', company:'مكتب الأمل للمحاسبة', from:'2019', to:'2022', desc:'إقرارات ضريبية لـ٢٥ عميل، ومراجعة حسابات شهرية.'}
+];
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function val(id){var e=document.getElementById(id);return e?e.value:'';}
+function renderExps(){
+  var h='';
+  expData.forEach(function(x,i){
+    h+='<div class="item"><button class="del" data-i="'+i+'">حذف</button>'
+      +'<label>المسمى</label><input data-i="'+i+'" data-k="title" value="'+esc(x.title)+'">'
+      +'<label>الشركة</label><input data-i="'+i+'" data-k="company" value="'+esc(x.company)+'">'
+      +'<div class="row2"><div><label>من</label><input data-i="'+i+'" data-k="from" value="'+esc(x.from)+'"></div>'
+      +'<div><label>إلى</label><input data-i="'+i+'" data-k="to" value="'+esc(x.to)+'"></div></div>'
+      +'<label>وصف قصير</label><textarea data-i="'+i+'" data-k="desc">'+esc(x.desc)+'</textarea></div>';
+  });
+  document.getElementById('exps').innerHTML=h;
+  document.querySelectorAll('#exps input,#exps textarea').forEach(function(el){
+    el.addEventListener('input',function(){ expData[+el.dataset.i][el.dataset.k]=el.value; paint(); });
+  });
+  document.querySelectorAll('#exps .del').forEach(function(b){
+    b.addEventListener('click',function(){ expData.splice(+b.dataset.i,1); renderExps(); paint(); });
+  });
+}
+function paint(){
+  var t=I18N[EN?'en':'ar'];
+  var dir = EN?'ltr':'rtl';
+  var skills=(val('skills')||'').split(',').map(function(s){return s.trim();}).filter(Boolean);
+  var h='<div dir="'+dir+'">';
+  h+='<h1>'+esc(val('name')||'—')+'</h1>';
+  h+='<div class="role">'+esc(val('role'))+'</div>';
+  h+='<div class="contact">'+[val('email'),val('phone'),val('city'),val('link')].filter(Boolean).map(esc).join(' · ')+'</div>';
+  if(val('summary')){ h+='<h2>'+t.summary+'</h2><div>'+esc(val('summary'))+'</div>'; }
+  if(expData.length){
+    h+='<h2>'+t.exp+'</h2>';
+    expData.forEach(function(x){
+      h+='<div class="exp"><b>'+esc(x.title)+'</b> — '+esc(x.company)
+        +'<div class="meta">'+esc(x.from)+' – '+(x.to==='الآن'?t.present:esc(x.to))+'</div>'
+        +(x.desc?'<div>'+esc(x.desc)+'</div>':'')+'</div>';
+    });
+  }
+  if(val('edu')){
+    h+='<h2>'+t.edu+'</h2><div>'+esc(val('edu'))+(val('eduYear')?' — '+esc(val('eduYear')):'')+'</div>';
+  }
+  if(skills.length){ h+='<h2>'+t.skills+'</h2><div class="skills">'+skills.map(function(s){return '<span>'+esc(s)+'</span>';}).join('')+'</div>'; }
+  if(val('langs')){ h+='<h2>'+t.langs+'</h2><div>'+esc(val('langs'))+'</div>'; }
+  h+='</div>';
+  document.getElementById('sheet').innerHTML=h;
+}
+document.querySelectorAll('.panel input,.panel textarea').forEach(function(el){
+  if(el.closest('#exps')) return;
+  el.addEventListener('input',paint);
+});
+document.getElementById('addExp').addEventListener('click',function(){
+  expData.push({title:'',company:'',from:'',to:'',desc:''}); renderExps(); paint();
+});
+document.getElementById('langBtn').addEventListener('click',function(){
+  EN=!EN; document.getElementById('langBtn').textContent = EN?'سيرة عربية':'English CV'; paint();
+});
+document.getElementById('print').addEventListener('click',function(){window.print();});
+document.getElementById('reset').addEventListener('click',function(){
+  if(!confirm('تمسح كل البيانات؟')) return;
+  ['name','role','email','phone','city','link','summary','edu','eduYear','skills','langs'].forEach(function(id){document.getElementById(id).value='';});
+  expData=[]; renderExps(); paint();
+});
+renderExps(); paint();
+</script>
+</body>
+</html>

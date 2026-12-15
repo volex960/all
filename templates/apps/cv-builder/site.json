@@ -1,0 +1,14 @@
+{
+  "name": "منشئ السيرة الذاتية",
+  "slug": "cv-builder",
+  "version": "1.0.0",
+  "type": "static-web-app",
+  "languages": ["ar", "en"],
+  "dir": "rtl",
+  "description": "اكتب سيرتك الذاتية في فورم وشوفها بتتبني على مقاس A4، واطبعها PDF — عربي أو إنجليزي.",
+  "entry": "index.html",
+  "features": ["معاينة A4 مباشرة", "طباعة/PDF", "عربي وإنجليزي", "خبرات متعددة", "بدون مكتبات"],
+  "price_egp": 400,
+  "ads": { "slots": ["cv-top"], "empty_slots_hidden": true },
+  "contact": { "channel": "store" }
+}

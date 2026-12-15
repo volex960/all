@@ -1,0 +1,29 @@
+{
+  "name": "حاسبة نقطة التعادل",
+  "slug": "breakeven",
+  "version": "1.0.0",
+  "type": "static-web-app",
+  "languages": [
+    "ar",
+    "en"
+  ],
+  "dir": "rtl",
+  "description": "احسب نقطة التعادل لمشروعك: التكاليف الثابتة والمتغيرة وسعر البيع، واعرف كام وحدة لازم تبيعها عشان تغطي مصاريفك.",
+  "entry": "index.html",
+  "features": [
+    "عربي + إنجليزي",
+    "موبايل أولاً",
+    "بدون مكتبات خارجية",
+    "بدون سيرفر"
+  ],
+  "price_egp": 350,
+  "ads": {
+    "slots": [
+      "breakeven-top"
+    ],
+    "empty_slots_hidden": true
+  },
+  "contact": {
+    "channel": "store"
+  }
+}

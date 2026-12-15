@@ -1,0 +1,14 @@
+{
+  "name": "حاسبة القرض والتقسيط",
+  "slug": "loan-calc",
+  "version": "1.0.0",
+  "type": "static-web-app",
+  "language": "ar",
+  "dir": "rtl",
+  "description": "حاسبة قرض عربية: القسط الشهري، إجمالي الفائدة، وجدول سداد شهر بشهر جاهز للطباعة.",
+  "entry": "index.html",
+  "features": ["قسط ثابت (أنويتي)", "جدول سداد كامل", "طباعة", "بدون أي مكتبات خارجية"],
+  "price_egp": 350,
+  "ads": { "slots": ["loan-top"], "empty_slots_hidden": true },
+  "contact": { "channel": "store" }
+}

@@ -41,6 +41,7 @@ function waLink(text){return "https://wa.me/"+WA+"?text="+encodeURIComponent(tex
 function renderForm(){
   app.innerHTML = '<h1>اطلب: '+esc(p.n)+'</h1>'+
    '<p class="sub">السعر: <b>'+esc(p.p)+'</b> — بعد ما تبعت الفورم هيطلعلك رقم طلب وخطوات الدفع.</p>'+
+   '<div class="card" style="text-align:center;margin-bottom:14px"><a class="btn wa" style="display:block;text-decoration:none;padding:13px 16px" target="_blank" rel="noopener" href="'+waLink("عايز أطلب: "+p.n+" ("+p.p+") — من متجر VIZORA")+'">اطلب على واتساب مباشرة</a><p class="note" style="margin-top:8px">أو كمّل الفورم تحت وهيطلعلك رقم طلب.</p></div>'+
    '<form class="card" id="f">'+
    '<label for="name">الاسم</label><input id="name" required>'+
    '<label for="whatsapp">رقم واتساب</label><input id="whatsapp" inputmode="tel" required placeholder="01xxxxxxxxx">'+

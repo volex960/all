@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>معرض صور</title>
+<style>
+:root{--ink:#12211b;--ink2:#5b6b64;--accent:#0f7a58;--line:#e2e7e2;--soft:#edf3ee}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f2;color:var(--ink);font-family:"Cairo",system-ui,Tahoma,Arial,sans-serif;line-height:1.8}
+.wrap{max-width:960px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:1.4rem;margin:0 0 4px}
+.sub{color:var(--ink2);font-size:.9rem;margin:0 0 18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:18px}
+input[type=file]{width:100%;padding:10px;border:1px dashed var(--line);border-radius:10px;background:#fafbfa;font:inherit}
+button{margin-top:12px;width:100%;padding:12px;border:0;border-radius:999px;background:var(--accent);color:#fff;font:inherit;font-weight:800;cursor:pointer}
+.msg{padding:10px 14px;border-radius:10px;font-size:.9rem;margin-bottom:14px;background:#fdeaea;color:#8a1c1c}
+.msg.ok{background:#e7f6ee;color:#0b5c3f}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.tile{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.tile img{display:block;width:100%;height:150px;object-fit:cover;cursor:zoom-in}
+.tile .meta{padding:6px 8px;font-size:.72rem;color:var(--ink2);display:flex;justify-content:space-between;align-items:center}
+.tile form{margin:0}
+.tile button{margin:0;width:auto;padding:2px 8px;background:#fff;color:#8a1c1c;border:1px solid var(--line);border-radius:8px;font-size:.75rem;font-weight:700}
+.empty{padding:26px;text-align:center;color:var(--ink2);font-size:.9rem}
+#box{position:fixed;inset:0;background:rgba(12,20,16,.86);display:none;align-items:center;justify-content:center;padding:20px;z-index:9}
+#box.on{display:flex}
+#box img{max-width:100%;max-height:100%;border-radius:10px}
+.foot{margin-top:18px;font-size:.8rem;color:var(--ink2);text-align:center}
+a{color:var(--accent)}
+
+.note{margin-top:14px;font-size:.78rem;color:#5b6b64;text-align:center;background:#edf3ee;border-radius:10px;padding:8px 12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>معرض صور</h1>
+  <p class="sub">ارفع صورك واعرضها في شبكة — من غير لوحة تحكم ولا إعدادات.</p>
+  <div class="msg ok" id="msg" style="display:none"></div>
+  <div class="card">
+    <input type="file" id="pick" accept="image/*" multiple>
+    <button id="up">ارفع الصور</button>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="card empty" id="empty">مفيش صور لسه — ارفع أول صورة من فوق.</div>
+  <p class="note">الديمو ده تفاعلي بالكامل في المتصفح. النسخة الكاملة بتشتغل على PHP وبتخزّن البيانات على السيرفر.</p>
+  <p class="foot">ديمو من VIZORA · محتاج موقع أو بوت أو فيديو؟ <a href="mailto:volex131@gmail.com">كلّمنا</a></p>
+</div>
+<div id="box" onclick="this.classList.remove('on')"><img src="" alt=""></div>
+<script>
+const SAMPLE=[
+ ["سوق قديم","../../preview/nashra-desktop.png"],["غلاف الأجندة","../../preview/agenda-cover.png"],
+ ["شاشة التطبيق","../../preview/app-cv-builder.png"],["لوحة تحكم","../../preview/bedaya-dashboard.png"]
+];
+let items=SAMPLE.map(s=>({name:s[0],src:s[1],size:"ديمو"}));
+const grid=document.getElementById("grid"), empty=document.getElementById("empty"), msg=document.getElementById("msg");
+function kb(b){return b>=1048576?(b/1048576).toFixed(1)+" ميجا":Math.round(b/1024)+" ك.ب"}
+function render(){
+  grid.innerHTML="";
+  items.forEach((it,i)=>{
+    const d=document.createElement("div"); d.className="tile";
+    d.innerHTML='<img src="'+it.src+'" alt="" onclick="openBox(this.src)"><div class="meta"><span>'+it.size+'</span><button data-i="'+i+'">امسح</button></div>';
+    grid.appendChild(d);
+  });
+  empty.style.display=items.length?"none":"block";
+}
+grid.addEventListener("click",e=>{
+  const b=e.target.closest("button[data-i]"); if(!b) return;
+  if(!confirm("تشيل الصورة؟")) return;
+  items.splice(+b.dataset.i,1); render(); flash("اتشالت الصورة.");
+});
+function flash(t){msg.textContent=t;msg.style.display="block";setTimeout(()=>msg.style.display="none",2500)}
+function openBox(src){const b=document.getElementById("box");b.querySelector("img").src=src;b.classList.add("on")}
+document.getElementById("up").addEventListener("click",()=>{
+  const files=[...document.getElementById("pick").files];
+  if(!files.length){flash("اختار صورة الأول.");return}
+  let bad=0;
+  files.forEach(f=>{
+    if(!/^image\//.test(f.type)){bad++;return}
+    if(f.size>5*1024*1024){bad++;return}
+    const r=new FileReader();
+    r.onload=()=>{items.unshift({name:f.name,src:r.result,size:kb(f.size)});render()};
+    r.readAsDataURL(f);
+  });
+  flash(bad?"اترفض "+bad+" ملف (لازم صورة وأقصى 5 ميجا).":"تم الرفع.");
+  document.getElementById("pick").value="";
+});
+render();
+</script>
+</body>
+</html>

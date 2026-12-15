@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مولد فواتير</title>
+<style>
+:root{--ink:#12211b;--ink2:#5b6b64;--accent:#0f7a58;--line:#e2e7e2;--soft:#edf3ee}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f2;color:var(--ink);font-family:"Cairo",system-ui,Tahoma,Arial,sans-serif;line-height:1.8}
+.wrap{max-width:820px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:1.4rem;margin:0 0 4px}
+.sub{color:var(--ink2);font-size:.9rem;margin:0 0 18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+label{display:block;font-size:.9rem;font-weight:700;margin:10px 0 4px}
+input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit}
+.row{display:grid;grid-template-columns:1fr 90px 120px 40px;gap:8px;margin-bottom:8px}
+.row input{margin:0}
+.del{border:1px solid var(--line);background:#fff;border-radius:10px;cursor:pointer;font-size:1rem;color:#8a1c1c}
+button.main{margin-top:14px;width:100%;padding:12px;border:0;border-radius:999px;background:var(--accent);color:#fff;font:inherit;font-weight:800;cursor:pointer}
+button.add{padding:10px 14px;border:1px dashed var(--line);background:#fff;border-radius:10px;font:inherit;cursor:pointer}
+.msg{padding:10px 14px;border-radius:10px;background:#fdeaea;color:#8a1c1c;font-size:.9rem;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+td,th{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+td.client{white-space:normal}
+@media(max-width:600px){table{font-size:.82rem}td,th{padding:7px 6px}}
+th{color:var(--ink2)}
+a{color:var(--accent)}
+.foot{margin-top:18px;font-size:.8rem;color:var(--ink2);text-align:center}
+@media(max-width:600px){.row{grid-template-columns:1fr 70px 90px 36px}}
+
+.note{margin-top:14px;font-size:.78rem;color:#5b6b64;text-align:center;background:#edf3ee;border-radius:10px;padding:8px 12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>مولد فواتير</h1>
+  <p class="sub">اكتب اسم العميل والبنود، والفاتورة تتسجل وتطلع جاهزة للطباعة.</p>
+  <div class="msg" id="msg" style="display:none"></div>
+  <div class="card">
+    <label for="client">اسم العميل</label>
+    <input id="client" type="text" placeholder="مثال: شركة النور">
+    <label>البنود</label>
+    <div id="rows">
+      <div class="row">
+        <input class="descr" type="text" placeholder="وصف البند">
+        <input class="qty" type="number" step="0.01" min="0.01" value="1" placeholder="الكمية">
+        <input class="price" type="number" step="0.01" min="0" placeholder="السعر">
+        <button class="del" type="button" onclick="this.parentNode.remove()">×</button>
+      </div>
+    </div>
+    <button class="add" type="button" onclick="addRow()">+ بند جديد</button>
+    <div style="margin-top:12px;font-weight:800">الإجمالي: <span id="live">0.00</span> ج.م</div>
+    <button class="main" type="button" id="save">احفظ الفاتورة</button>
+  </div>
+  <div class="card" id="viewcard" style="display:none">
+    <h3 style="margin:0 0 10px;font-size:1rem">الفاتورة <span id="vno"></span></h3>
+    <div id="vbody"></div>
+    <div class="row" style="grid-template-columns:1fr 1fr;margin-top:12px">
+      <button class="main" style="margin:0" onclick="window.print()">طباعة / PDF</button>
+      <button class="add" style="margin:0" onclick="document.getElementById('viewcard').style.display='none'">إغلاق</button>
+    </div>
+  </div>
+  <div class="card">
+    <h3 style="margin:0 0 10px;font-size:1rem">آخر الفواتير</h3>
+    <table><thead><tr><th>رقم</th><th>العميل</th><th>الإجمالي</th><th>التاريخ</th><th></th></tr></thead><tbody id="list"></tbody></table>
+  </div>
+  <p class="note">الديمو ده تفاعلي بالكامل في المتصفح. النسخة الكاملة بتشتغل على PHP وبتخزّن البيانات على السيرفر.</p>
+  <p class="foot">ديمو من VIZORA · محتاج موقع أو بوت أو فيديو؟ <a href="mailto:volex131@gmail.com">كلّمنا</a></p>
+</div>
+<script>
+const $=id=>document.getElementById(id), money=n=>n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+let invoices=[], seq=1;
+function addRow(){const w=$("rows"),r=w.firstElementChild.cloneNode(true);r.querySelectorAll("input").forEach(i=>{i.value=i.classList.contains("qty")?"1":""});w.appendChild(r);live()}
+function live(){let t=0;$("rows").querySelectorAll(".row").forEach(r=>{const q=parseFloat(r.querySelector(".qty").value)||0,p=parseFloat(r.querySelector(".price").value)||0;if(q>0&&p>0)t+=q*p});$("live").textContent=money(t)}
+$("rows").addEventListener("input",live);
+function rowsData(){const out=[];$("rows").querySelectorAll(".row").forEach(r=>{const d=r.querySelector(".descr").value.trim(),q=parseFloat(r.querySelector(".qty").value)||0,p=parseFloat(r.querySelector(".price").value)||0;if(d&&q>0&&p>=0)out.push([d,q,p])});return out}
+$("save").addEventListener("click",()=>{
+  const client=$("client").value.trim(), rows=rowsData(), msg=$("msg");
+  if(!client||!rows.length){msg.textContent="اكتب اسم العميل وبند واحد على الأقل.";msg.style.display="block";return}
+  msg.style.display="none";
+  const total=rows.reduce((s,r)=>s+r[1]*r[2],0), no=seq++;
+  invoices.unshift({no,client,total,rows,date:new Date()});
+  renderList(); showInvoice(invoices[0]);
+});
+function showInvoice(inv){
+  $("vno").textContent="#"+inv.no;
+  let html='<div style="font-weight:800">'+inv.client+'</div><table style="margin-top:8px"><thead><tr><th>البند</th><th>الكمية</th><th>السعر</th><th>الإجمالي</th></tr></thead><tbody>';
+  inv.rows.forEach(r=>{html+='<tr><td class="client">'+r[0]+'</td><td>'+r[1]+'</td><td>'+money(r[2])+'</td><td>'+money(r[1]*r[2])+'</td></tr>'});
+  html+='</tbody></table><div style="margin-top:10px;font-weight:800">الإجمالي: '+money(inv.total)+' ج.م</div>';
+  $("vbody").innerHTML=html; $("viewcard").style.display="block"; $("viewcard").scrollIntoView({behavior:"smooth"});
+}
+function renderList(){
+  const tb=$("list"); tb.innerHTML="";
+  if(!invoices.length){tb.innerHTML='<tr><td colspan="5">مفيش فواتير لسه.</td></tr>';return}
+  invoices.forEach(inv=>{
+    const tr=document.createElement("tr");
+    tr.innerHTML='<td>#'+inv.no+'</td><td class="client">'+inv.client+'</td><td>'+money(inv.total)+' ج.م</td><td>'+inv.date.toLocaleDateString("en-GB")+'</td><td><a href="#" data-n="'+inv.no+'">عرض</a></td>';
+    tb.appendChild(tr);
+  });
+}
+$("list").addEventListener("click",e=>{const a=e.target.closest("a[data-n]");if(!a)return;e.preventDefault();const inv=invoices.find(i=>i.no==a.dataset.n);if(inv)showInvoice(inv)});
+renderList();
+</script>
+</body>
+</html>

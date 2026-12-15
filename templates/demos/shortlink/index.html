@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختصار روابط</title>
+<style>
+:root{--ink:#12211b;--ink2:#5b6b64;--accent:#0f7a58;--line:#e2e7e2;--soft:#edf3ee}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f2;color:var(--ink);font-family:"Cairo",system-ui,Tahoma,Arial,sans-serif;line-height:1.8}
+.wrap{max-width:760px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:1.4rem;margin:0 0 4px}
+.sub{color:var(--ink2);font-size:.9rem;margin:0 0 18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+label{display:block;font-size:.9rem;font-weight:700;margin:10px 0 4px}
+input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit}
+button{margin-top:14px;width:100%;padding:12px;border:0;border-radius:999px;background:var(--accent);color:#fff;font:inherit;font-weight:800;cursor:pointer}
+.msg{padding:10px 14px;border-radius:10px;background:#fdeaea;color:#8a1c1c;font-size:.9rem;margin-bottom:14px}
+.ok{padding:12px 14px;border-radius:10px;background:#e7f6ee;color:#0b5c3f;font-size:.9rem;margin-bottom:14px;word-break:break-all}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+td,th{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th{color:var(--ink2)}
+code{background:var(--soft);padding:2px 8px;border-radius:6px;direction:ltr;display:inline-block;font-size:.85rem;white-space:nowrap}
+td{white-space:nowrap}
+.long{white-space:normal!important;word-break:break-all;direction:ltr;text-align:left;font-size:.82rem;color:var(--ink2)}
+.foot{margin-top:18px;font-size:.8rem;color:var(--ink2);text-align:center}
+a{color:var(--accent)}
+
+.note{margin-top:14px;font-size:.78rem;color:#5b6b64;text-align:center;background:#edf3ee;border-radius:10px;padding:8px 12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>اختصار روابط</h1>
+  <p class="sub">حوّل أي رابط طويل لرابط قصير على موقعك، وشوف عدد الزيارات.</p>
+  <div class="msg" id="msg" style="display:none"></div>
+  <div class="ok" id="ok" style="display:none"></div>
+  <div class="card">
+    <label for="url">الرابط الطويل</label>
+    <input id="url" type="url" placeholder="https://...">
+    <label for="code">اختصار تختاره (اختياري)</label>
+    <input id="code" type="text" placeholder="مثال: offer">
+    <button id="go">قصّر الرابط</button>
+  </div>
+  <div class="card">
+    <h3 style="margin:0 0 10px;font-size:1rem">الروابط</h3>
+    <table><thead><tr><th>الاختصار</th><th>الرابط الطويل</th><th>زيارات</th><th></th></tr></thead><tbody id="list"></tbody></table>
+  </div>
+  <p class="note">الديمو ده تفاعلي بالكامل في المتصفح. النسخة الكاملة بتشتغل على PHP وبتخزّن البيانات على السيرفر.</p>
+  <p class="foot">ديمو من VIZORA · محتاج موقع أو بوت أو فيديو؟ <a href="mailto:volex131@gmail.com">كلّمنا</a></p>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let links=[];
+const base=location.origin+location.pathname;
+$("go").addEventListener("click",()=>{
+  const url=$("url").value.trim(), custom=$("code").value.trim(), msg=$("msg"), ok=$("ok");
+  msg.style.display="none"; ok.style.display="none";
+  if(!/^https?:\/\/.+/i.test(url)){msg.textContent="اكتب رابط كامل يبدأ بـ http:// أو https://";msg.style.display="block";return}
+  let code=custom?custom.replace(/[^a-zA-Z0-9_-]/g,""):Math.random().toString(36).slice(2,8);
+  if(!code){msg.textContent="الاختصار لازم حروف إنجليزي أو أرقام.";msg.style.display="block";return}
+  if(links.some(l=>l.code===code)){msg.textContent="الاختصار ده مستخدم. جرّب غيره.";msg.style.display="block";return}
+  links.unshift({code,url,hits:0});
+  ok.innerHTML="رابطك: <code>"+base+"?r="+code+"</code> — الديمو بيوريك الاختصار، والتحويل الحقيقي شغال في النسخة الكاملة على السيرفر.";
+  ok.style.display="block"; render(); $("url").value=""; $("code").value="";
+});
+function render(){
+  const tb=$("list"); tb.innerHTML="";
+  if(!links.length){tb.innerHTML='<tr><td colspan="4">مفيش روابط لسه.</td></tr>';return}
+  links.forEach(l=>{
+    const tr=document.createElement("tr");
+    tr.innerHTML='<td><code>?r='+l.code+'</code></td><td class="long">'+l.url+'</td><td>'+l.hits+'</td><td><a href="'+l.url+'" target="_blank" rel="noopener" data-c="'+l.code+'">افتح</a></td>';
+    tb.appendChild(tr);
+  });
+}
+$("list").addEventListener("click",e=>{const a=e.target.closest("a[data-c]");if(!a)return;const l=links.find(x=>x.code===a.dataset.c);if(l){l.hits++;render()}});
+render();
+</script>
+</body>
+</html>
